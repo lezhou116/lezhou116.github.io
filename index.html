@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>周乐 Le Zhou</title>
-<meta name="description" content="周乐，上海交通大学计算机科学与技术博士研究生，研究记忆原生语言模型、智能体经验内化与结构化代码生成。">
-<meta property="og:title" content="周乐 Le Zhou">
-<meta property="og:description" content="Memory-native language models, agent experience internalization, structured code generation.">
+<title>Le Zhou 周乐</title>
+<meta name="description" content="Le Zhou is a first-year Ph.D. student at Shanghai Jiao Tong University working on the efficiency of long-horizon agents and on the model architectures behind them.">
+<meta property="og:title" content="Le Zhou 周乐">
+<meta property="og:description" content="Long-horizon agents, agent efficiency, model architecture.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/memt-arc.png">
 <link rel="stylesheet" href="assets/style.css">
@@ -15,9 +15,9 @@
     var saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
     var q = new URLSearchParams(location.search).get('lang');
-    var lang = (q === 'en' || q === 'zh') ? q : (saved || 'zh');
+    var lang = (q === 'en' || q === 'zh') ? q : (saved || 'en');
     document.documentElement.lang = lang;
-    document.documentElement.className = 'lang-' + lang;
+    document.documentElement.setAttribute('data-lang', lang);
   })();
 </script>
 <script type="application/ld+json">
@@ -37,315 +37,333 @@
 <body>
 
 <svg class="sprite" aria-hidden="true">
-  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.6 2L12 12.6 19.4 7H4.6zM4 8.9V17h16V8.9l-7.5 5.7a1 1 0 0 1-1.2 0L4 8.9z"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6.5A1.5 1.5 0 0 0 5 3.5v17A1.5 1.5 0 0 0 6.5 22h11a1.5 1.5 0 0 0 1.5-1.5V7l-5-5zm0 2.4L17.6 8H14V4.4zM7 11h10v1.6H7V11zm0 4h10v1.6H7V15z"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 1.8c-3.9 0-7 1.9-7 4.3V21h14v-2.9c0-2.4-3.1-4.3-7-4.3z"/></symbol>
-  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 3 1 8.4l11 5.4 9-4.4V15h2V8.4L12 3zM5 12.9V16c0 2 3.1 3.6 7 3.6s7-1.6 7-3.6v-3.1l-7 3.4-7-3.4z"/></symbol>
-  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M9 3h6a2 2 0 0 1 2 2v1h3.5A1.5 1.5 0 0 1 22 7.5v11A1.5 1.5 0 0 1 20.5 20h-17A1.5 1.5 0 0 1 2 18.5v-11A1.5 1.5 0 0 1 3.5 6H7V5a2 2 0 0 1 2-2zm0 3h6V5H9v1zM4 9.2V18h16V9.2l-7.2 3.6a2 2 0 0 1-1.6 0L4 9.2z"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.7 6.3 3 12l5.7 5.7 1.2-1.2L5.4 12l4.5-4.5-1.2-1.2zm6.6 0-1.2 1.2 4.5 4.5-4.5 4.5 1.2 1.2L21 12l-5.7-5.7z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 2 .8A3 3 0 0 1 14 4h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4V4zm2 2v11h4a4 4 0 0 1 1 .13V6.4A2 2 0 0 0 10 6H6zm12 0h-4a2 2 0 0 0-1 .4v10.73A4 4 0 0 1 14 17h4V6z"/></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v2h4v3a5 5 0 0 1-5 5h-.4A6 6 0 0 1 13 15.7V18h3v2H8v-2h3v-2.3a6 6 0 0 1-2.6-2.7H8a5 5 0 0 1-5-5V5h4V3zm0 4H5v1a3 3 0 0 0 2 2.8V7zm10 0v3.8A3 3 0 0 0 19 8V7h-2z"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v4.6l-1.7 3.4A1 1 0 0 0 5.2 18h13.6a1 1 0 0 0 .9-1.4L18 13.2V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.4-1.8H9.6A2.5 2.5 0 0 0 12 22z"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1L11 5l1.4 1.4 1-1a3 3 0 0 1 4.3 4.3l-2 2A3 3 0 0 1 11.4 11L10 13zm4-2a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1L13 19l-1.4-1.4-1 1a3 3 0 0 1-4.3-4.3l2-2A3 3 0 0 1 12.6 13L14 11z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 20 20"><path d="M2 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1.4 1.6L10 10.2l6.6-4.6H3.4zM3 7v7h14V7l-6.5 4.6a1 1 0 0 1-1 0L3 7z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 20 20"><path d="M10 .5a9.5 9.5 0 0 0-3 18.5c.47.08.64-.2.64-.45v-1.6c-2.6.57-3.16-1.27-3.16-1.27-.43-1.08-1.05-1.37-1.05-1.37-.85-.58.07-.57.07-.57.94.07 1.44.97 1.44.97.84 1.44 2.2 1.02 2.73.78.09-.6.33-1.02.6-1.25-2.07-.24-4.25-1.04-4.25-4.63 0-1.02.36-1.86.96-2.51-.1-.24-.42-1.19.09-2.48 0 0 .79-.25 2.58.96a8.9 8.9 0 0 1 4.7 0c1.79-1.21 2.58-.96 2.58-.96.51 1.29.19 2.24.09 2.48.6.65.96 1.49.96 2.51 0 3.6-2.19 4.39-4.27 4.62.34.29.64.86.64 1.74v2.58c0 .25.17.54.65.45A9.5 9.5 0 0 0 10 .5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 20 20"><path d="M11.5 1H4.6A1.6 1.6 0 0 0 3 2.6v14.8A1.6 1.6 0 0 0 4.6 19h10.8a1.6 1.6 0 0 0 1.6-1.6V6l-5.5-5zm0 1.9L15.6 7H11.5V2.9zM5.5 9h9v1.4h-9V9zm0 3.4h9v1.4h-9v-1.4z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 20 20"><path d="M10 10a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6zm0 1.6c-3.2 0-5.8 1.6-5.8 3.6V17h11.6v-1.8c0-2-2.6-3.6-5.8-3.6z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 20 20"><path d="M10 2 1 7l9 5 7-3.88V14h2V7L10 2zM4 11.74V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.26l-6 3.42-6-3.42z"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 20 20"><path d="M7.5 2h5A1.5 1.5 0 0 1 14 3.5V5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 17 17H3a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 3 5h3V3.5A1.5 1.5 0 0 1 7.5 2zM9 5h2V3.5H9V5z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 20 20"><path d="M7.3 5.3 1.6 11l5.7 5.7 1.1-1.1L3.8 11l4.6-4.6-1.1-1.1zm5.4 0-1.1 1.1 4.6 4.6-4.6 4.6 1.1 1.1L18.4 11l-5.7-5.7z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 20 20"><path d="M3 2h5a2.5 2.5 0 0 1 2 1 2.5 2.5 0 0 1 2-1h5v14h-5a2 2 0 0 0-1.4.6L10 17.2l-.6-.6A2 2 0 0 0 8 16H3V2zm1.6 1.6v10.8h3.4c.5 0 1 .1 1.4.4V5a1.4 1.4 0 0 0-1.4-1.4H4.6zm10.8 0H12a1.4 1.4 0 0 0-1.4 1.4v10.8c.4-.3.9-.4 1.4-.4h3.4V3.6z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 20 20"><path d="M6 2h8v1.6h3.4v2.6a4.2 4.2 0 0 1-4.2 4.2h-.3A5 5 0 0 1 11 12.6V15h2.6v1.8H6.4V15H9v-2.4a5 5 0 0 1-1.9-2.2h-.3A4.2 4.2 0 0 1 2.6 6.2V3.6H6V2zm0 3.4H4.4v.8a2.6 2.6 0 0 0 1.6 2.4V5.4zm8 0v3.2a2.6 2.6 0 0 0 1.6-2.4v-.8H14z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 20 20"><path d="M10 1.6a5 5 0 0 0-5 5v3.9l-1.4 2.8a.8.8 0 0 0 .7 1.2h11.4a.8.8 0 0 0 .7-1.2L15 10.5V6.6a5 5 0 0 0-5-5zM10 18a2.1 2.1 0 0 0 2-1.5H8A2.1 2.1 0 0 0 10 18z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 20 20"><path d="M8.4 11a4.2 4.2 0 0 0 6 0l1.7-1.7a4.2 4.2 0 0 0-6-6L9.2 4.2 10.4 5.4l.9-.9a2.5 2.5 0 0 1 3.6 3.6l-1.7 1.7a2.5 2.5 0 0 1-3.6 0L8.4 11zm3.2-2a4.2 4.2 0 0 0-6 0l-1.7 1.7a4.2 4.2 0 0 0 6 6l.9-.9-1.2-1.2-.9.9a2.5 2.5 0 0 1-3.6-3.6l1.7-1.7a2.5 2.5 0 0 1 3.6 0L11.6 9z"/></symbol>
 </svg>
 
-<div class="page">
+<main id="layout-content">
 
-  <aside class="sidebar">
-    <div class="card profile">
-      <div class="lang-switch">
-        <button id="lang-btn" type="button" aria-label="Switch language">
-          <span class="zh">EN</span><span class="en">中文</span>
-        </button>
-      </div>
+  <button id="lang-btn" type="button" aria-label="Switch language">
+    <span class="zh">EN</span><span class="en">中文</span>
+  </button>
 
-      <h1>周乐</h1>
-      <p class="name-en">Le Zhou</p>
-      <p class="title zh">博士研究生</p>
-      <p class="title en">Ph.D. Student</p>
-      <p class="affil">Shanghai Jiao Tong University</p>
-      <p class="affil-sub zh">计算机学院 · 计算机科学与技术</p>
-      <p class="affil-sub en">Department of Computer Science and Engineering</p>
+  <header class="hero">
+    <h1>Le Zhou <span class="cjk">周乐</span></h1>
+    <p class="hero-title"><span class="zh">博士一年级</span><span class="en">First-year Ph.D. Student</span></p>
+    <p class="hero-dept">Department of Computer Science and Engineering</p>
+    <p class="hero-affil">Shanghai Jiao Tong University</p>
 
-      <div class="chips">
-        <span class="zh">记忆原生模型</span><span class="en">Memory-Native Models</span>
-        <span class="zh">智能体</span><span class="en">Agents</span>
-        <span class="zh">代码生成</span><span class="en">Code Generation</span>
-      </div>
-
-      <ul class="contact">
-        <li><a href="mailto:mytruing1912@gmail.com"><svg><use href="#i-mail"/></svg>mytruing1912@gmail.com</a></li>
-        <li><a href="https://github.com/lezhou116"><svg><use href="#i-github"/></svg>github.com/lezhou116</a></li>
-        <li><a href="assets/LeZhou_CV.pdf"><svg><use href="#i-doc"/></svg><span class="zh">英文简历 (PDF)</span><span class="en">CV (PDF)</span></a></li>
-        <li><a href="assets/LeZhou_CV_CN.pdf"><svg><use href="#i-doc"/></svg><span class="zh">中文简历 (PDF)</span><span class="en">CV, Chinese (PDF)</span></a></li>
-      </ul>
+    <div class="bio-text zh">
+      <p>
+        我是上海交通大学计算机科学与技术专业的博士一年级研究生。我关心<b>长程智能体的效率问题</b>：一个智能体在长任务上究竟把成本花在哪里，轨迹里哪些部分可以被摘要、缓存或写回模型参数，以及模型架构需要为此做出什么改变。
+      </p>
+      <p>
+        在此之前，我在国防科技大学取得人工智能硕士学位，并在中国科学院自动化研究所做过一段研究实习。目前的工作集中在长程智能体的效率、智能体训练与评测的基础设施，以及支撑它们的模型结构。
+      </p>
     </div>
-  </aside>
+    <div class="bio-text en">
+      <p>
+        I am a first-year Ph.D. student in Computer Science and Technology at Shanghai Jiao Tong
+        University. I work on the <b>efficiency of long-horizon agents</b>: where the cost of an agent
+        actually goes over a long task, which parts of a trajectory can be summarized, cached or
+        folded back into the model, and what the architecture has to change to make that possible.
+      </p>
+      <p>
+        Before this I received my M.S. in Artificial Intelligence from the National University of
+        Defense Technology and spent a research internship at the Institute of Automation, Chinese
+        Academy of Sciences. My current work sits across long-horizon agent efficiency, the
+        infrastructure for training and evaluating agents, and the model architectures underneath.
+      </p>
+    </div>
 
-  <main class="content">
+    <div class="chips">
+      <span class="zh">长程智能体</span><span class="en">Long-Horizon Agents</span>
+      <span class="zh">智能体效率</span><span class="en">Agent Efficiency</span>
+      <span class="zh">模型架构</span><span class="en">Model Architecture</span>
+    </div>
 
-    <section id="about">
-      <h2><svg><use href="#i-user"/></svg><span class="zh">个人简介</span><span class="en">Biography</span></h2>
+    <ul class="contact">
+      <li><a href="mailto:mytruing1912@gmail.com"><svg><use href="#i-mail"/></svg>mytruing1912@gmail.com</a></li>
+      <li><a href="https://github.com/lezhou116"><svg><use href="#i-github"/></svg>github.com/lezhou116</a></li>
+      <li><a href="assets/LeZhou_CV.pdf"><svg><use href="#i-doc"/></svg><span class="zh">英文简历 (PDF)</span><span class="en">CV (PDF)</span></a></li>
+      <li><a href="assets/LeZhou_CV_CN.pdf"><svg><use href="#i-doc"/></svg><span class="zh">中文简历 (PDF)</span><span class="en">CV, Chinese (PDF)</span></a></li>
+    </ul>
+  </header>
+
+  <div class="info-grid">
+    <div class="info-col">
+      <section class="info-card">
+        <h3 class="info-card-title">
+          <svg class="info-card-icon"><use href="#i-cap"/></svg>
+          <span class="zh">教育背景</span><span class="en">Education</span>
+        </h3>
+        <div class="card-entries">
+          <div class="card-entry">
+            <div class="entry-head">
+              <img class="logo" src="assets/img/sjtu.png" alt="Shanghai Jiao Tong University">
+              <div>
+                <div class="card-entry-title"><span class="zh">博士 · 计算机科学与技术</span><span class="en">Ph.D. in Computer Science and Technology</span></div>
+                <div class="card-entry-sub">Shanghai Jiao Tong University, 2026.09 &ndash; <span class="zh">至今</span><span class="en">Present</span></div>
+                <div class="card-entry-desc"><span class="zh">计算机学院</span><span class="en">School of Computer Science</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-entry">
+            <div class="entry-head">
+              <img class="logo" src="assets/img/nudt.png" alt="National University of Defense Technology">
+              <div>
+                <div class="card-entry-title"><span class="zh">硕士 · 人工智能</span><span class="en">M.S. in Artificial Intelligence</span></div>
+                <div class="card-entry-sub">National University of Defense Technology, 2023.09 &ndash; 2026.06</div>
+                <div class="card-entry-desc"><span class="zh">系统工程学院 · GPA 3.83/4.00，专业排名第一</span><span class="en">College of Systems Engineering &middot; GPA 3.83/4.00, ranked 1st in the major</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h3 class="info-card-title">
+          <svg class="info-card-icon"><use href="#i-trophy"/></svg>
+          <span class="zh">个人获奖</span><span class="en">Honors &amp; Awards</span>
+        </h3>
+        <div class="card-entries">
+          <div class="card-entry">
+            <div class="card-entry-title"><span class="zh">国家奖学金</span><span class="en">National Scholarship</span></div>
+            <div class="card-entry-sub">2018 &ndash; 2019, 2019 &ndash; 2020</div>
+          </div>
+          <div class="card-entry">
+            <div class="card-entry-title"><span class="zh">校长奖学金</span><span class="en">President Scholarship</span></div>
+            <div class="card-entry-sub">2020 &ndash; 2021</div>
+          </div>
+          <div class="card-entry">
+            <div class="card-entry-title"><span class="zh">校园十佳青年</span><span class="en">Top Ten Youth on Campus</span></div>
+            <div class="card-entry-sub">2020</div>
+          </div>
+          <div class="card-entry">
+            <div class="card-entry-title"><span class="zh">国防科技大学优秀学员</span><span class="en">Outstanding Student, NUDT</span></div>
+            <div class="card-entry-sub">2025</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="info-col">
+      <section class="info-card info-card-grow">
+        <h3 class="info-card-title">
+          <svg class="info-card-icon"><use href="#i-brief"/></svg>
+          <span class="zh">实习经历</span><span class="en">Internships</span>
+        </h3>
+        <div class="card-entries">
+          <div class="card-entry">
+            <div class="entry-head">
+              <div class="logo-stack">
+                <img class="logo" src="assets/img/memtensor.png" alt="MemTensor">
+                <img class="logo" src="assets/img/nvidia.png" alt="NVIDIA">
+              </div>
+              <div>
+                <div class="card-entry-title">MemTensor <span class="x">&times;</span> NVIDIA</div>
+                <div class="card-entry-sub"><span class="zh">核心贡献者，MemT-1.0，2026.07 &ndash; 2026.11</span><span class="en">Core contributor, MemT-1.0, 2026.07 &ndash; 2026.11</span></div>
+                <div class="card-entry-desc zh">负责训练系统与持续预训练，主导训练栈向 Megatron 的迁移；设计把 Agent 交互经验写入权重的训练范式；与 NVIDIA 联合训练并打通推理落地。</div>
+                <div class="card-entry-desc en">Owned the training system and continual pretraining, led the migration to Megatron, designed the paradigm that writes agent experience into weights, and ran joint training with NVIDIA through to serving.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-entry">
+            <div class="entry-head">
+              <img class="logo" src="assets/img/cas.png" alt="Institute of Automation, Chinese Academy of Sciences">
+              <div>
+                <div class="card-entry-title"><span class="zh">中国科学院自动化研究所</span><span class="en">Institute of Automation, CAS</span></div>
+                <div class="card-entry-sub"><span class="zh">研究实习生，2025.03 &ndash; 2025.09</span><span class="en">Research intern, 2025.03 &ndash; 2025.09</span></div>
+                <div class="card-entry-desc zh">以结构化上下文替代任务微调，提出 Role-State 表示与演化轨迹检索。</div>
+                <div class="card-entry-desc en">Replaced task fine-tuning with structured context, introducing the Role-State representation and evolutionary trajectory retrieval.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h3 class="info-card-title">
+          <svg class="info-card-icon"><use href="#i-bell"/></svg>
+          <span class="zh">动态</span><span class="en">News</span>
+        </h3>
+        <div class="card-entries">
+          <div class="card-entry">
+            <div class="card-entry-sub">2026.11</div>
+            <div class="card-entry-desc"><span class="zh"><b>Stable Gated DeltaNet-2</b> 登上 Hugging Face Daily Papers 榜首。</span><span class="en"><b>Stable Gated DeltaNet-2</b> tops Hugging Face Daily Papers.</span></div>
+          </div>
+          <div class="card-entry">
+            <div class="card-entry-sub">2026.10</div>
+            <div class="card-entry-desc"><span class="zh">发布 <b>MemT-1.0</b>，Daily Papers 榜首，模型下载超过 150K。</span><span class="en">Released <b>MemT-1.0</b>: Daily Papers #1, over 150K downloads.</span></div>
+          </div>
+          <div class="card-entry">
+            <div class="card-entry-sub">2026.09</div>
+            <div class="card-entry-desc"><span class="zh">入学上海交通大学，开始博士阶段研究。</span><span class="en">Started the Ph.D. program at SJTU.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2><span class="zh">主要项目</span><span class="en">Selected Projects</span></h2>
+
+    <article class="project">
+      <h3>MemT-1.0 <span class="badge"><span class="zh">记忆原生基础模型</span><span class="en">Memory-native foundation models</span></span></h3>
       <p class="zh">
-        我是上海交通大学计算机科学与技术方向的博士研究生，2026 年 9 月入学。此前我在国防科技大学取得人工智能硕士学位，并在中国科学院自动化研究所完成研究实习，期间所做的工作发展为 <b>Rose-SQL</b>。
+        记忆不在模型之外，而在每一层 transformer 里：一组记忆块维持对话的运行状态，由 Stable Gated DeltaNet-2 的门控规则负责衰减、擦除与写入，使真正有用的历史进入前向计算，而不是留在上下文窗口里。
       </p>
       <p class="en">
-        I am an incoming Ph.D. student in Computer Science and Technology at Shanghai Jiao Tong
-        University, starting in September 2026. Before that I received my M.S. in Artificial
-        Intelligence from the National University of Defense Technology and spent a research
-        internship at the Institute of Automation, Chinese Academy of Sciences, where the work I did
-        became <b>Rose-SQL</b>.
+        Memory is not a vector store bolted onto the model. Memory blocks sit inside every transformer
+        layer, hold a running state for the dialogue, and are updated by the Stable Gated DeltaNet-2
+        gate rules, so the history that matters takes part in the forward pass instead of filling the
+        context window.
       </p>
+      <figure>
+        <img src="assets/img/memt-arc.png" alt="MemT architecture">
+        <figcaption>
+          <span class="zh">MemT 的层级结构：记忆块位于 transformer 层内，右侧为记忆的存储与调用流程。</span>
+          <span class="en">The MemT architecture: memory blocks inside each transformer layer, with the storage and utilization procedures on the right.</span>
+        </figcaption>
+      </figure>
+      <ul class="facts">
+        <li><span class="zh"><b>53.08</b>，11 项记忆基准平均分，参数化记忆方法中最高</span><span class="en"><b>53.08</b> average over 11 memory benchmarks, best among parametric-memory methods</span></li>
+        <li><span class="zh"><b>69.73%</b>，SWE-bench 成功率，参数化 Skill 优于显式 Skill</span><span class="en"><b>69.73%</b> on SWE-bench with parameterized skills, above explicit skills</span></li>
+        <li><span class="zh"><b>1.86×</b> 加速、<b>66×</b> 存储压缩，128K 历史下对比完整 KV Cache</span><span class="en"><b>1.86×</b> faster and <b>66×</b> smaller storage than a full KV cache at 128K history</span></li>
+        <li><span class="zh"><b>150K+</b> Hugging Face 下载，Daily Papers 榜首</span><span class="en"><b>150K+</b> Hugging Face downloads, top of Daily Papers</span></li>
+      </ul>
+      <p class="links">
+        <a href="https://arxiv.org/abs/2610.26825"><svg><use href="#i-link"/></svg><span class="zh">技术报告</span><span class="en">Technical report</span></a>
+        <a href="https://huggingface.co/collections/MemTensor/memt-1"><svg><use href="#i-link"/></svg>Models</a>
+      </p>
+    </article>
+
+    <article class="project">
+      <h3>Stable Gated DeltaNet-2 <span class="badge"><span class="zh">共同第一作者</span><span class="en">Co-first author</span></span></h3>
       <p class="zh">
-        我的研究围绕<b>记忆原生（memory-native）模型</b>展开：把交互历史的写入、更新与检索从外挂检索和长提示词下沉到模型权重，使智能体在上一个任务里学到的东西能够带进下一个任务，而不必把整段过去重新放进上下文。
+        面向循环记忆的状态稳定性：我们在长序列上定位到两处失稳来源，一是擦除矩阵非对称导致的状态漂移，二是关闭写入时的数值溢出。Stable Gated Delta Rule-2 用对称擦除与残差写入约束递归传播，使记忆在 2K 分块与超长序列下都能保持稳定。
       </p>
       <p class="en">
-        My research is about <b>memory-native models</b>: moving the writing, updating and retrieval of
-        interaction history out of external indexes and long prompts and into the weights themselves,
-        so that what an agent learns on one task carries into the next without the whole past being
-        replayed in context.
+        A study of state stability in recurrent memory. We traced two sources of instability on long
+        sequences: state drift from an asymmetric erase matrix, and overflow when writes are disabled.
+        The Stable Gated Delta Rule-2 constrains the recurrence with a symmetric erase and a residual
+        write, keeping the state stable across 2K chunks and very long sequences.
       </p>
-    </section>
-
-    <section id="education">
-      <h2><svg><use href="#i-cap"/></svg><span class="zh">教育背景</span><span class="en">Education</span></h2>
-
-      <div class="row">
-        <img class="logo" src="assets/img/sjtu.png" alt="Shanghai Jiao Tong University">
-        <div class="row-body">
-          <div class="row-head">
-            <h3><span class="zh">上海交通大学</span><span class="en">Shanghai Jiao Tong University</span></h3>
-            <span class="when">2026.09 &ndash; <span class="zh">至今</span><span class="en">Present</span></span>
-          </div>
-          <p class="role"><span class="zh">博士 · 计算机科学与技术 · 计算机学院</span><span class="en">Ph.D. in Computer Science and Technology, School of Computer Science</span></p>
-        </div>
-      </div>
-
-      <div class="row">
-        <img class="logo" src="assets/img/nudt.png" alt="National University of Defense Technology">
-        <div class="row-body">
-          <div class="row-head">
-            <h3><span class="zh">国防科技大学</span><span class="en">National University of Defense Technology</span></h3>
-            <span class="when">2023.09 &ndash; 2026.06</span>
-          </div>
-          <p class="role"><span class="zh">硕士 · 人工智能 · 系统工程学院</span><span class="en">M.S. in Artificial Intelligence, College of Systems Engineering</span></p>
-          <p class="detail"><span class="zh">GPA 3.83/4.00，专业排名第一</span><span class="en">GPA 3.83/4.00, ranked 1st in the major</span></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <h2><svg><use href="#i-brief"/></svg><span class="zh">实习经历</span><span class="en">Internships</span></h2>
-
-      <div class="row">
-        <div class="logo-stack">
-          <img class="logo" src="assets/img/memtensor.png" alt="MemTensor">
-          <img class="logo" src="assets/img/nvidia.png" alt="NVIDIA">
-        </div>
-        <div class="row-body">
-          <div class="row-head">
-            <h3>MemTensor <span class="x">&times;</span> NVIDIA</h3>
-            <span class="when">2026.07 &ndash; 2026.11</span>
-          </div>
-          <p class="role"><span class="zh">核心贡献者，MemT-1.0 记忆原生基础模型</span><span class="en">Core contributor, MemT-1.0 memory-native foundation models</span></p>
-          <p class="detail zh">负责训练系统与持续预训练，主导训练栈向 Megatron 的迁移；负责将 Agent 交互经验写入权重的训练范式；与 NVIDIA 联合训练并打通推理落地。</p>
-          <p class="detail en">Owned the training system and continual pretraining, led the migration to Megatron, designed the paradigm that writes agent experience into weights, and ran joint training with NVIDIA through to serving.</p>
-        </div>
-      </div>
-
-      <div class="row">
-        <img class="logo" src="assets/img/cas.png" alt="Institute of Automation, Chinese Academy of Sciences">
-        <div class="row-body">
-          <div class="row-head">
-            <h3><span class="zh">中国科学院自动化研究所</span><span class="en">Institute of Automation, Chinese Academy of Sciences</span></h3>
-            <span class="when">2025.03 &ndash; 2025.09</span>
-          </div>
-          <p class="role"><span class="zh">研究实习生，免训练多轮 Text-to-SQL</span><span class="en">Research intern, training-free multi-turn Text-to-SQL</span></p>
-          <p class="detail zh">以结构化上下文替代任务微调，提出 Role-State 表示与演化轨迹检索，成果以第一作者发表于 ACL 2026 主会长文。</p>
-          <p class="detail en">Replaced task fine-tuning with structured context, introduced the Role-State representation and evolutionary trajectory retrieval; first-author paper at ACL 2026 (Main, long).</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2><svg><use href="#i-code"/></svg><span class="zh">主要项目</span><span class="en">Selected Projects</span></h2>
-
-      <article class="project">
-        <div class="proj-head">
-          <h3>MemT-1.0</h3>
-          <span class="badge"><span class="zh">记忆原生基础模型</span><span class="en">Memory-native foundation models</span></span>
-        </div>
-        <p class="zh">
-          记忆不在模型之外，而在每一层 transformer 里：一组记忆块维持对话的运行状态，由 Stable Gated DeltaNet-2 的门控规则负责衰减、擦除与写入，使真正有用的历史进入前向计算，而不是留在上下文窗口里。
-        </p>
-        <p class="en">
-          Memory is not a vector store bolted onto the model. Memory blocks sit inside every
-          transformer layer, hold a running state for the dialogue, and are updated by the Stable
-          Gated DeltaNet-2 gate rules, so the history that matters takes part in the forward pass
-          instead of filling the context window.
-        </p>
-        <figure>
-          <img src="assets/img/memt-arc.png" alt="MemT architecture">
-          <figcaption>
-            <span class="zh">MemT 的层级结构：记忆块位于 transformer 层内，右侧为记忆的存储与调用流程。</span>
-            <span class="en">The MemT architecture: memory blocks inside each transformer layer, with the storage and utilization procedures on the right.</span>
-          </figcaption>
-        </figure>
-        <ul class="facts">
-          <li><span class="zh"><b>53.08</b> — 11 项记忆基准平均分，参数化记忆方法中最高</span><span class="en"><b>53.08</b> average over 11 memory benchmarks, best among parametric-memory methods</span></li>
-          <li><span class="zh"><b>69.73%</b> — SWE-bench 成功率，参数化 Skill 优于显式 Skill</span><span class="en"><b>69.73%</b> on SWE-bench with parameterized skills, above explicit skills</span></li>
-          <li><span class="zh"><b>1.86×</b> 加速、<b>66×</b> 存储压缩 — 128K 历史下与完整 KV Cache 对比</span><span class="en"><b>1.86×</b> faster and <b>66×</b> smaller storage than a full KV cache at 128K history</span></li>
-          <li><span class="zh"><b>150K+</b> Hugging Face 下载，Daily Papers 榜首</span><span class="en"><b>150K+</b> Hugging Face downloads, top of Daily Papers</span></li>
-        </ul>
-        <p class="links">
-          <a href="https://arxiv.org/abs/2610.26825"><svg><use href="#i-link"/></svg><span class="zh">技术报告</span><span class="en">Technical report</span></a>
-          <a href="https://huggingface.co/collections/MemTensor/memt-1"><svg><use href="#i-link"/></svg>Models</a>
-        </p>
-      </article>
-
-      <article class="project">
-        <div class="proj-head">
-          <h3>Stable Gated DeltaNet-2</h3>
-          <span class="badge"><span class="zh">共同第一作者</span><span class="en">Co-first author</span></span>
-        </div>
-        <p class="zh">
-          面向循环记忆的状态稳定性：我们在长序列上定位到两处失稳来源，一是擦除矩阵非对称导致的状态漂移，二是关闭写入时的数值溢出。Stable Gated Delta Rule-2 用对称擦除与残差写入约束递归传播，使记忆在 2K 分块与超长序列下都能保持稳定。
-        </p>
-        <p class="en">
-          A study of state stability in recurrent memory. We traced two sources of instability on long
-          sequences: state drift from an asymmetric erase matrix, and overflow when writes are
-          disabled. The Stable Gated Delta Rule-2 constrains the recurrence with a symmetric erase and
-          a residual write, keeping the state stable across 2K chunks and very long sequences.
-        </p>
-        <figure>
-          <img src="assets/img/gdn2-framework.png" alt="Stable Gated DeltaNet-2 block design and update rule">
-          <figcaption>
-            <span class="zh">(a) 以 Stable Gated DeltaNet-2 替换线性注意力层的块结构；(b) 对角衰减、对称擦除、主写入与残差写入构成的状态更新规则。</span>
-            <span class="en">(a) The block with Stable Gated DeltaNet-2 in place of the linear-attention layer; (b) the update rule: diagonal decay, symmetric erase, main write and residual write.</span>
-          </figcaption>
-        </figure>
-        <ul class="facts">
-          <li><span class="zh">与<b>苏剑林</b>合作完成，<b>共同第一作者</b></span><span class="en">Co-first author, with <b>Jianlin Su</b></span></li>
-          <li><span class="zh">入选 <b>Hugging Face Daily Papers 榜首</b></span><span class="en">Top of <b>Hugging Face Daily Papers</b></span></li>
-          <li><span class="zh">解决了 MemT 训练中长序列上的训练不稳定与推理状态溢出</span><span class="en">Fixed the long-sequence training instability and inference-state overflow seen in MemT</span></li>
-        </ul>
-        <p class="links">
-          <a href="https://arxiv.org/abs/2611.34051"><svg><use href="#i-link"/></svg><span class="zh">论文</span><span class="en">Paper</span></a>
-        </p>
-      </article>
-    </section>
-
-    <section id="publications">
-      <h2><svg><use href="#i-book"/></svg><span class="zh">学术论文</span><span class="en">Publications</span></h2>
-      <p class="legend">
-        <span class="st pub"><span class="zh">已接收</span><span class="en">Published</span></span>
-        <span class="st sub"><span class="zh">审稿中</span><span class="en">Under review</span></span>
-        <span class="note"><span class="zh">* 共同第一作者</span><span class="en">* equal contribution</span></span>
+      <figure>
+        <img src="assets/img/gdn2-framework.png" alt="Stable Gated DeltaNet-2 block design and update rule">
+        <figcaption>
+          <span class="zh">(a) 以 Stable Gated DeltaNet-2 替换线性注意力层的块结构；(b) 对角衰减、对称擦除、主写入与残差写入构成的状态更新规则。</span>
+          <span class="en">(a) The block with Stable Gated DeltaNet-2 in place of the linear-attention layer; (b) the update rule: diagonal decay, symmetric erase, main write and residual write.</span>
+        </figcaption>
+      </figure>
+      <ul class="facts">
+        <li><span class="zh">与<b>苏剑林</b>合作，<b>共同第一作者</b></span><span class="en">Co-first author, with <b>Jianlin Su</b></span></li>
+        <li><span class="zh">入选 <b>Hugging Face Daily Papers 榜首</b></span><span class="en">Top of <b>Hugging Face Daily Papers</b></span></li>
+        <li><span class="zh">解决了 MemT 长序列训练不稳定与推理状态溢出</span><span class="en">Fixed the long-sequence training instability and inference-state overflow seen in MemT</span></li>
+      </ul>
+      <p class="links">
+        <a href="https://arxiv.org/abs/2611.34051"><svg><use href="#i-link"/></svg><span class="zh">论文</span><span class="en">Paper</span></a>
       </p>
+    </article>
+  </section>
 
-      <h3 class="group">Model Architecture</h3>
-      <article class="pub">
-        <p class="authors"><em>MemTensor Team</em>, <b>Le Zhou</b> <span class="zh">（核心贡献者）</span><span class="en">(core contributor)</span></p>
-        <p class="title"><a href="https://arxiv.org/abs/2610.26825">MemT-1.0: Towards Memory-Native Evolution</a></p>
-        <p class="meta"><span>Technical report, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://huggingface.co/collections/MemTensor/memt-1">Models</a><a href="https://arxiv.org/abs/2610.26825">arXiv</a></p>
-      </article>
-      <article class="pub">
-        <p class="authors">Xichong Zhang*, Xixuan Hao*, Zhichen Liu*, <b>Le Zhou*</b>, Zeyu Zhang, Boyu Chen, Mingfei Lu, Zehao Lin, Bo Tang, Yonggang Zhang, Linyun Liu, Feiyu Xiong, Jianlin Su, Zhiyu Li</p>
-        <p class="title"><a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</a></p>
-        <p class="meta"><span>arXiv preprint, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://arxiv.org/abs/2611.34051">arXiv</a></p>
-      </article>
+  <section id="publications">
+    <h2><span class="zh">学术论文</span><span class="en">Selected Publications</span></h2>
+    <p class="legend">
+      <span class="st ok"><span class="zh">已接收</span><span class="en">Published</span></span>
+      <span class="st review"><span class="zh">审稿中</span><span class="en">Under review</span></span>
+      <span class="note"><span class="zh">* 共同第一作者</span><span class="en">* denotes equal contribution</span></span>
+    </p>
 
-      <h3 class="group">Agents</h3>
-      <article class="pub">
-        <p class="authors"><b>Le Zhou*</b>, Xichong Zhang*, Zirui Tang, Linyun Liu, Zhiyu Li, Xuanhe Zhou, Fan Wu</p>
-        <p class="title"><a href="https://arxiv.org/abs/2612.00870">HybridSpec-CUA: Accelerating Long-Horizon Computer-Use Agents with Hybrid Interfaces via Irreversibility-Aware Speculation</a></p>
-        <p class="meta"><span class="st sub">CVPR 2027</span><span class="tag">CCF A</span><a href="https://arxiv.org/abs/2612.00870">arXiv</a></p>
-      </article>
-      <article class="pub">
-        <p class="authors">Hongming Xu, <b>Le Zhou</b>, ZhongHe Jin, Xiang Zhang, Bo Tang, Zhiyu Li, Xuanhe Zhou, Juncheng Zhang</p>
-        <p class="title"><a href="https://arxiv.org/abs/2610.04838">MemTrace: State-Consistent Memory for Long-Horizon Coding Agents</a></p>
-        <p class="meta"><span class="st sub">ICLR 2027</span><span class="tag">CCF A</span><a href="https://github.com/theseus-labs-rsi/MemTrace">GitHub</a><a href="https://arxiv.org/abs/2610.04838">arXiv</a></p>
-      </article>
-      <article class="pub">
-        <p class="authors">Yukai Wu*, Yuanjing Yang*, <b>Le Zhou</b>, Shaokun Han, Haoyu Wang, Zirui Tang, Xuzhou Zhu, Weihuang Zheng, Maxm Pan, Xuanhe Zhou, Fan Wu</p>
-        <p class="title"><a href="https://arxiv.org/abs/2609.29773">Breaking the Environment Wall: A Unified Framework for Preparing and Evolving Agent-Native Environments</a></p>
-        <p class="meta"><span class="st sub">ICLR 2027</span><span class="tag">CCF A</span><a href="https://arxiv.org/abs/2609.29773">arXiv</a></p>
-      </article>
-      <article class="pub">
-        <p class="authors">Yi Duan, Ying Liu, Zirui Tang, &hellip;, <b>Le Zhou</b>, &hellip;, Xuanhe Zhou, Fan Wu</p>
-        <p class="title"><a href="https://arxiv.org/abs/2609.11873">The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement</a></p>
-        <p class="meta"><span>arXiv preprint, 2026</span><a href="https://github.com/theseus-labs-rsi/awesome-rsi">GitHub</a><a href="https://arxiv.org/abs/2609.11873">arXiv</a></p>
-      </article>
+    <h3 class="group">Model Architecture</h3>
+    <article class="pub">
+      <p class="authors"><em>MemTensor Team</em>, <b>Le Zhou</b> <span class="zh">（核心贡献者）</span><span class="en">(core contributor)</span></p>
+      <p class="title"><a href="https://arxiv.org/abs/2610.26825">MemT-1.0: Towards Memory-Native Evolution</a></p>
+      <p class="meta"><span>Technical report, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://huggingface.co/collections/MemTensor/memt-1">Models</a><a href="https://arxiv.org/abs/2610.26825">arXiv</a></p>
+    </article>
+    <article class="pub">
+      <p class="authors">Xichong Zhang*, Xixuan Hao*, Zhichen Liu*, <b>Le Zhou*</b>, Zeyu Zhang, Boyu Chen, Mingfei Lu, Zehao Lin, Bo Tang, Yonggang Zhang, Linyun Liu, Feiyu Xiong, Jianlin Su, Zhiyu Li</p>
+      <p class="title"><a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://arxiv.org/abs/2611.34051">arXiv</a></p>
+    </article>
 
-      <h3 class="group">Code Generation</h3>
-      <article class="pub">
-        <p class="authors"><b>Le Zhou</b>, Feng Yao, Fengcai Qiao, Bo Xu, Fangyuan Wang, Boyan Xu</p>
-        <p class="title"><a href="https://aclanthology.org/2026.acl-long.2107/">Rose-SQL: Role-State Evolution Guided Structured Reasoning for Multi-Turn Text-to-SQL</a></p>
-        <p class="meta"><span class="st pub">ACL 2026</span><span class="tag">Main, CCF A</span><a href="https://aclanthology.org/2026.acl-long.2107/">Paper</a></p>
-      </article>
-      <article class="pub">
-        <p class="authors">Xiang Zhang*, Hongming Xu*, <b>Le Zhou*</b>, Wei Zhou, Xuanhe Zhou, Guoliang Li, Yuyu Luo, Changdong Liu, Guorun Chen, Jiang Liao, Fan Wu</p>
-        <p class="title"><a href="https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf">Dial: A Knowledge-Grounded Dialect-Specific NL2SQL System</a></p>
-        <p class="meta"><span class="st pub">PVLDB 2026</span><span class="tag">CCF A</span><a href="https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf">Paper</a><a href="https://github.com/weAIDB/Dial">GitHub</a></p>
-      </article>
+    <h3 class="group">Agents</h3>
+    <article class="pub">
+      <p class="authors"><b>Le Zhou*</b>, Xichong Zhang*, Zirui Tang, Linyun Liu, Zhiyu Li, Xuanhe Zhou, Fan Wu</p>
+      <p class="title"><a href="https://arxiv.org/abs/2612.00870">HybridSpec-CUA: Accelerating Long-Horizon Computer-Use Agents with Hybrid Interfaces via Irreversibility-Aware Speculation</a></p>
+      <p class="meta"><span class="st review">CVPR 2027</span><span class="tag">CCF A</span><a href="https://arxiv.org/abs/2612.00870">arXiv</a></p>
+    </article>
+    <article class="pub">
+      <p class="authors">Hongming Xu, <b>Le Zhou</b>, ZhongHe Jin, Xiang Zhang, Bo Tang, Zhiyu Li, Xuanhe Zhou, Juncheng Zhang</p>
+      <p class="title"><a href="https://arxiv.org/abs/2610.04838">MemTrace: State-Consistent Memory for Long-Horizon Coding Agents</a></p>
+      <p class="meta"><span class="st review">ICLR 2027</span><span class="tag">CCF A</span><a href="https://github.com/theseus-labs-rsi/MemTrace">GitHub</a><a href="https://arxiv.org/abs/2610.04838">arXiv</a></p>
+    </article>
+    <article class="pub">
+      <p class="authors">Yukai Wu*, Yuanjing Yang*, <b>Le Zhou</b>, Shaokun Han, Haoyu Wang, Zirui Tang, Xuzhou Zhu, Weihuang Zheng, Maxm Pan, Xuanhe Zhou, Fan Wu</p>
+      <p class="title"><a href="https://arxiv.org/abs/2609.29773">Breaking the Environment Wall: A Unified Framework for Preparing and Evolving Agent-Native Environments</a></p>
+      <p class="meta"><span class="st review">ICLR 2027</span><span class="tag">CCF A</span><a href="https://arxiv.org/abs/2609.29773">arXiv</a></p>
+    </article>
+    <article class="pub">
+      <p class="authors">Yi Duan, Ying Liu, Zirui Tang, &hellip;, <b>Le Zhou</b>, &hellip;, Xuanhe Zhou, Fan Wu</p>
+      <p class="title"><a href="https://arxiv.org/abs/2609.11873">The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><a href="https://github.com/theseus-labs-rsi/awesome-rsi">GitHub</a><a href="https://arxiv.org/abs/2609.11873">arXiv</a></p>
+    </article>
 
-      <h3 class="group">Multimodal Reasoning</h3>
-      <article class="pub">
-        <p class="authors">Tingyu Li, <b>Le Zhou</b>, Siyuan Li, Yujun Wu, Xinglong Xu, Jingxuan Wei, Conghui He, Cheng Tan</p>
-        <p class="title"><a href="https://arxiv.org/abs/2606.12886">Bridging Modal Isolation in Interleaved Thinking: Supervising Modality Transitions via Stepwise Reinforcement</a></p>
-        <p class="meta"><span>arXiv preprint, 2026</span><a href="https://arxiv.org/abs/2606.12886">arXiv</a></p>
-      </article>
+    <h3 class="group">Code Generation</h3>
+    <article class="pub">
+      <p class="authors"><b>Le Zhou</b>, Feng Yao, Fengcai Qiao, Bo Xu, Fangyuan Wang, Boyan Xu</p>
+      <p class="title"><a href="https://aclanthology.org/2026.acl-long.2107/">Rose-SQL: Role-State Evolution Guided Structured Reasoning for Multi-Turn Text-to-SQL</a></p>
+      <p class="meta"><span class="st ok">ACL 2026</span><span class="tag">Main, CCF A</span><a href="https://aclanthology.org/2026.acl-long.2107/">Paper</a></p>
+    </article>
+    <article class="pub">
+      <p class="authors">Xiang Zhang*, Hongming Xu*, <b>Le Zhou*</b>, Wei Zhou, Xuanhe Zhou, Guoliang Li, Yuyu Luo, Changdong Liu, Guorun Chen, Jiang Liao, Fan Wu</p>
+      <p class="title"><a href="https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf">Dial: A Knowledge-Grounded Dialect-Specific NL2SQL System</a></p>
+      <p class="meta"><span class="st ok">PVLDB 2026</span><span class="tag">CCF A</span><a href="https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf">Paper</a><a href="https://github.com/weAIDB/Dial">GitHub</a></p>
+    </article>
 
-      <h3 class="group">AI4Sci</h3>
-      <article class="pub">
-        <p class="authors">Tianci Bu*, <b>Le Zhou*</b>, Wenchuan Yang*, Jianhong Mou, Kang Yang, Suoyi Tan, Feng Yao, Jingyuan Wang, Xin Lu</p>
-        <p class="title"><a href="https://proceedings.mlr.press/v267/bu25d.html">ProDiff: Prototype-Guided Diffusion for Minimal Information Trajectory Imputation</a></p>
-        <p class="meta"><span class="st pub">ICML 2025</span><span class="tag">CCF A</span><a href="https://proceedings.mlr.press/v267/bu25d.html">Paper</a><a href="https://github.com/b010001y/ProDiff">GitHub</a></p>
-      </article>
-      <article class="pub">
-        <p class="authors">Zhiyuan Luo*, <b>Le Zhou*</b>, Zenghui Zhang, Jie Zhou, Zhien Li, Huiqing You, Feng Yao, Zhenyu Zhao</p>
-        <p class="title"><a href="https://doi.org/10.1109/ICCAD66269.2025.11240788">ProtoCellLayout: Prototype-Guided Graph Learning for Accurate and Generalizable Standard Cell Layout PPA Estimation</a></p>
-        <p class="meta"><span class="st pub">ICCAD 2025</span><span class="tag">CCF B</span><a href="https://doi.org/10.1109/ICCAD66269.2025.11240788">Paper</a></p>
-      </article>
-    </section>
+    <h3 class="group">Multimodal Reasoning</h3>
+    <article class="pub">
+      <p class="authors">Tingyu Li, <b>Le Zhou</b>, Siyuan Li, Yujun Wu, Xinglong Xu, Jingxuan Wei, Conghui He, Cheng Tan</p>
+      <p class="title"><a href="https://arxiv.org/abs/2606.12886">Bridging Modal Isolation in Interleaved Thinking: Supervising Modality Transitions via Stepwise Reinforcement</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><a href="https://arxiv.org/abs/2606.12886">arXiv</a></p>
+    </article>
 
-    <section id="awards">
-      <h2><svg><use href="#i-trophy"/></svg><span class="zh">个人获奖</span><span class="en">Honors &amp; Awards</span></h2>
-      <ul class="awards">
-        <li><span class="when">2025</span><span class="zh">国防科技大学优秀学员</span><span class="en">Outstanding Student, National University of Defense Technology</span></li>
-        <li><span class="when">2020 &ndash; 2021</span><span class="zh">校长奖学金</span><span class="en">President Scholarship</span></li>
-        <li><span class="when">2020</span><span class="zh">校园十佳青年</span><span class="en">Top Ten Youth on Campus</span></li>
-        <li><span class="when">2019 &ndash; 2020</span><span class="zh">国家奖学金</span><span class="en">National Scholarship</span></li>
-        <li><span class="when">2018 &ndash; 2019</span><span class="zh">国家奖学金</span><span class="en">National Scholarship</span></li>
-      </ul>
-    </section>
+    <h3 class="group">AI4Sci</h3>
+    <article class="pub">
+      <p class="authors">Tianci Bu*, <b>Le Zhou*</b>, Wenchuan Yang*, Jianhong Mou, Kang Yang, Suoyi Tan, Feng Yao, Jingyuan Wang, Xin Lu</p>
+      <p class="title"><a href="https://proceedings.mlr.press/v267/bu25d.html">ProDiff: Prototype-Guided Diffusion for Minimal Information Trajectory Imputation</a></p>
+      <p class="meta"><span class="st ok">ICML 2025</span><span class="tag">CCF A</span><a href="https://proceedings.mlr.press/v267/bu25d.html">Paper</a><a href="https://github.com/b010001y/ProDiff">GitHub</a></p>
+    </article>
+    <article class="pub">
+      <p class="authors">Zhiyuan Luo*, <b>Le Zhou*</b>, Zenghui Zhang, Jie Zhou, Zhien Li, Huiqing You, Feng Yao, Zhenyu Zhao</p>
+      <p class="title"><a href="https://doi.org/10.1109/ICCAD66269.2025.11240788">ProtoCellLayout: Prototype-Guided Graph Learning for Accurate and Generalizable Standard Cell Layout PPA Estimation</a></p>
+      <p class="meta"><span class="st ok">ICCAD 2025</span><span class="tag">CCF B</span><a href="https://doi.org/10.1109/ICCAD66269.2025.11240788">Paper</a></p>
+    </article>
+  </section>
 
-    <section id="news">
-      <h2><svg><use href="#i-bell"/></svg><span class="zh">动态</span><span class="en">News</span></h2>
-      <ul class="news">
-        <li><span class="when">2026.11</span><span class="zh"><b>Stable Gated DeltaNet-2</b> 登上 Hugging Face Daily Papers 榜首。</span><span class="en"><b>Stable Gated DeltaNet-2</b> tops Hugging Face Daily Papers.</span></li>
-        <li><span class="when">2026.10</span><span class="zh">发布 <b>MemT-1.0</b>；Daily Papers 榜首，模型累计下载超过 150K。</span><span class="en">Released <b>MemT-1.0</b>; Daily Papers #1, and model downloads passed 150K.</span></li>
-        <li><span class="when">2026.09</span><span class="zh">入学上海交通大学，开始博士阶段研究。</span><span class="en">Started the Ph.D. program at Shanghai Jiao Tong University.</span></li>
-        <li><span class="when">2026</span><span class="zh"><b>Rose-SQL</b> 发表于 ACL 2026 主会长文。</span><span class="en"><b>Rose-SQL</b> published at ACL 2026 (Main, long paper).</span></li>
-      </ul>
-    </section>
+  <footer class="site-footer">
+    <p>Le Zhou &middot; Shanghai &middot; 2026.12</p>
+  </footer>
 
-  </main>
-</div>
-
-<footer class="site-footer">
-  <p>周乐 Le Zhou &middot; Shanghai &middot; 2026.12</p>
-</footer>
+</main>
 
 <script>
   (function () {
     var btn = document.getElementById('lang-btn');
     function apply(lang) {
       document.documentElement.lang = lang;
-      document.documentElement.className = 'lang-' + lang;
+      document.documentElement.setAttribute('data-lang', lang);
       try { localStorage.setItem('lang', lang); } catch (e) {}
-      if (btn) btn.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+      if (btn) btn.setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
     }
     if (btn) {
       btn.addEventListener('click', function () {
