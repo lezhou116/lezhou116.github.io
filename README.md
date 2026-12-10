@@ -1,6 +1,6 @@
 # Le Zhou — personal site
 
-Static site for <https://lezhou1106.github.io>, served by GitHub Pages from the
+Static site for <https://lezhou116.github.io>, served by GitHub Pages from the
 repository root. No build step: open `index.html` directly, or run
 `python3 -m http.server` and visit <http://localhost:8000>.
 
