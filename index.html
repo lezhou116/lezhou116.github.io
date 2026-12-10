@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Zhou</title>
-<meta name="description" content="Le Zhou is a Ph.D. student in computer science at Shanghai Jiao Tong University, working on memory-native language models, agents, and structured code generation.">
-<meta property="og:title" content="Le Zhou">
-<meta property="og:description" content="Memory-native language models, agents, and structured code generation.">
+<title>Le Zhou 周乐</title>
+<meta name="description" content="Le Zhou is a Ph.D. student at Shanghai Jiao Tong University working on memory-native language models, agents that learn from their own experience, and structured code generation.">
+<meta property="og:title" content="Le Zhou 周乐">
+<meta property="og:description" content="Memory-native language models, agents that learn from experience, structured code generation.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/memt-arc.png">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
@@ -17,84 +18,207 @@
   "alternateName": "周乐",
   "email": "mytruing1912@gmail.com",
   "jobTitle": "Ph.D. student",
-  "affiliation": {
-    "@type": "CollegeOrUniversity",
-    "name": "Shanghai Jiao Tong University"
-  },
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Shanghai Jiao Tong University" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "National University of Defense Technology" },
+    { "@type": "CollegeOrUniversity", "name": "Shanghai Jiao Tong University" }
+  ],
   "sameAs": ["https://github.com/lezhou116"]
 }
 </script>
 </head>
 <body>
 
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.6 2L12 12.6 19.4 7H4.6zM4 8.9V17h16V8.9l-7.5 5.7a1 1 0 0 1-1.2 0L4 8.9z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6.5A1.5 1.5 0 0 0 5 3.5v17A1.5 1.5 0 0 0 6.5 22h11a1.5 1.5 0 0 0 1.5-1.5V7l-5-5zm0 2.4L17.6 8H14V4.4zM7 11h10v1.6H7V11zm0 4h10v1.6H7V15z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M13.5 4.5 20 11l-6.5 6.5-1.1-1.1 4.6-4.6H4v-1.6h13l-4.6-4.6 1.1-1.1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+</svg>
+
 <header class="site-header">
-  <div class="wrap header-inner">
+  <div class="wrap">
     <div class="identity">
-      <h1>Le Zhou <span class="cjk">周乐</span></h1>
-      <p class="tagline">LLM / Agent Research</p>
+      <h1>Le Zhou<span class="cjk">周乐</span></h1>
+      <ul class="contact">
+        <li><a href="mailto:mytruing1912@gmail.com"><svg><use href="#i-mail"/></svg>Email</a></li>
+        <li><a href="https://github.com/lezhou116"><svg><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a href="assets/LeZhou_CV.pdf"><svg><use href="#i-doc"/></svg>CV</a></li>
+        <li><a href="assets/LeZhou_CV_CN.pdf"><svg><use href="#i-doc"/></svg>简历</a></li>
+      </ul>
     </div>
-    <ul class="contact">
-      <li><a href="mailto:mytruing1912@gmail.com">Email</a></li>
-      <li><a href="https://github.com/lezhou116">GitHub</a></li>
-      <li><a href="assets/LeZhou_CV.pdf">CV</a></li>
-      <li><a href="assets/LeZhou_CV_CN.pdf">简历</a></li>
-    </ul>
-  </div>
-  <nav class="site-nav">
-    <div class="wrap">
+    <nav class="site-nav">
       <a href="#about">About</a>
-      <a href="#news">News</a>
+      <a href="#background">Background</a>
+      <a href="#work">Work</a>
       <a href="#publications">Publications</a>
-      <a href="#projects">Projects</a>
-    </div>
-  </nav>
+      <a href="#news">News</a>
+    </nav>
+  </div>
 </header>
 
 <main class="wrap">
 
-  <section id="about">
-    <p>
-      I am an incoming Ph.D. student in Computer Science at
-      <strong>Shanghai Jiao Tong University</strong>. My research asks how a language model can
-      remember, consolidate and reuse what it has already encountered: moving memory out of
-      external retrieval and long prompts and into model weights, so that an agent improves from
-      its own interaction history instead of carrying that history as text.
+  <section id="about" class="lede">
+    <p class="big">
+      A language model should not have to carry its entire past in the prompt. I build models and
+      training systems that <em>write experience into their own weights</em>, so an agent keeps what
+      it has learned from one task when it starts the next.
     </p>
     <p>
-      I received my M.S. in Artificial Intelligence from the National University of Defense
-      Technology, and spent a research internship at the Institute of Automation, Chinese Academy
-      of Sciences, where I built Rose-SQL, a training-free framework for multi-turn Text-to-SQL.
-      I work on training systems for memory-native foundation models, agent experience
-      internalization, and structured code generation over databases.
+      I am an incoming Ph.D. student in Computer Science at Shanghai Jiao Tong University, starting
+      in September 2026. Before that I spent two years on a master's degree in artificial
+      intelligence at the National University of Defense Technology, and a research internship at the
+      Institute of Automation, Chinese Academy of Sciences, where I built Rose-SQL.
     </p>
   </section>
 
-  <section id="news">
-    <h2>News</h2>
-    <ul class="news">
-      <li><span class="date">Nov 2026</span> Stable Gated DeltaNet-2 was selected as Hugging Face Daily Papers #1.</li>
-      <li><span class="date">Oct 2026</span> MemT-1.0 released: Hugging Face Daily Papers #1, and model downloads passed 150K.</li>
-      <li><span class="date">2026</span> Rose-SQL is published at ACL 2026 (Main).</li>
-    </ul>
+  <section id="background">
+    <h2><span>Background</span></h2>
+
+    <div class="entry">
+      <img class="logo" src="assets/img/sjtu.png" alt="Shanghai Jiao Tong University">
+      <div class="entry-body">
+        <div class="entry-head">
+          <h3>Shanghai Jiao Tong University</h3>
+          <span class="when">2026.09 &ndash; present</span>
+        </div>
+        <p class="role">Ph.D. in Computer Science, School of Computer Science and Engineering</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <img class="logo" src="assets/img/nudt.png" alt="National University of Defense Technology">
+      <div class="entry-body">
+        <div class="entry-head">
+          <h3>National University of Defense Technology</h3>
+          <span class="when">2023.09 &ndash; 2026.06</span>
+        </div>
+        <p class="role">M.S. in Artificial Intelligence, College of Systems Engineering</p>
+        <p class="detail">GPA 3.83/4.00, ranked 1st in the major</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="logo-stack">
+        <img class="logo" src="assets/img/memtensor.png" alt="MemTensor">
+        <img class="logo" src="assets/img/nvidia.png" alt="NVIDIA">
+      </div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <h3>MemTensor <span class="times">&times;</span> NVIDIA</h3>
+          <span class="when">2026.07 &ndash; 2026.11</span>
+        </div>
+        <p class="role">Core contributor, MemT-1.0</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <img class="logo" src="assets/img/cas.png" alt="Institute of Automation, Chinese Academy of Sciences">
+      <div class="entry-body">
+        <div class="entry-head">
+          <h3>Institute of Automation, Chinese Academy of Sciences</h3>
+          <span class="when">2025.03 &ndash; 2025.09</span>
+        </div>
+        <p class="role">Research intern, on training-free multi-turn Text-to-SQL</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2><span>Selected Work</span></h2>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>MemT-1.0</h3>
+        <p class="sub">Memory-native foundation models &middot; 2026</p>
+      </div>
+
+      <p>
+        Memory here is not a vector database bolted onto a model. A set of memory blocks sits inside
+        the transformer, keeps a running state for the dialogue, and is updated through Stable
+        GD-Net-2 gate rules, so the history that matters ends up in the forward pass rather than in
+        the context window.
+      </p>
+
+      <figure class="figure">
+        <img src="assets/img/memt-arc.png"
+             alt="MemT architecture: native memory blocks inside each transformer layer, with memory storage and utilization procedures.">
+        <figcaption>
+          Native memory inside the transformer block, with the storage and utilization procedures that
+          maintain the recurrent memory state.
+        </figcaption>
+      </figure>
+
+      <ul class="facts">
+        <li><b>53.08</b> average over 11 memory benchmarks, best among parametric-memory methods</li>
+        <li><b>69.73%</b> on SWE-bench with parameterized skills, above explicit skills</li>
+        <li><b>1.86&times;</b> faster inference and <b>66&times;</b> smaller storage than a full KV cache at 128K history</li>
+        <li><b>150K+</b> Hugging Face downloads, topped Daily Papers</li>
+      </ul>
+
+      <p>
+        I owned the training system: continual pretraining for the Nano and Flash models, Nemotron
+        adaptation, the migration of the stack to Megatron, and the pipeline that turns agent
+        trajectories into weights. Another piece of that work, Stable Gated DeltaNet-2, was written
+        with Jianlin Su as co-first author.
+      </p>
+
+      <p class="links">
+        <a href="https://arxiv.org/abs/2610.26825">Technical report</a>
+        <a href="https://huggingface.co/collections/MemTensor/memt-1">Models</a>
+        <a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2</a>
+      </p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>Rose-SQL</h3>
+        <p class="sub">Training-free multi-turn Text-to-SQL &middot; 2025</p>
+      </div>
+
+      <p>
+        A multi-turn question rarely needs all of its history. Rose-SQL estimates how far the current
+        question depends on earlier turns, represents the query in a Role-State form that can be
+        compared across turns, and retrieves structurally isomorphic trajectories as a reference for
+        the turn at hand. No fine-tuning, and the model stays at 8B.
+      </p>
+
+      <ul class="facts">
+        <li><b>78.72%</b> execution accuracy on SParC and <b>74.48%</b> on CoSQL, up from 66.99% and 65.32%</li>
+        <li><b>62.56%</b> for structural retrieval against 47.73% for semantic similarity</li>
+        <li><b>19.6&nbsp;s</b> at 17K tokens of context, level with a 14B baseline</li>
+        <li>First author, <b>ACL 2026</b> (Main, long paper)</li>
+      </ul>
+
+      <p class="links">
+        <a href="https://aclanthology.org/2026.acl-long.2107/">Paper</a>
+      </p>
+    </article>
   </section>
 
   <section id="publications">
-    <h2>Selected Publications</h2>
-    <p class="legend"><span class="st accepted">Published</span><span class="st review">Under Review</span><span class="note">* equal contribution</span></p>
+    <h2><span>Publications</span></h2>
+    <p class="legend">
+      <span class="st accepted">Published</span>
+      <span class="st review">Under review</span>
+      <span class="note">* equal contribution</span>
+    </p>
 
-    <h3>Model Architecture</h3>
+    <h3 class="group">Model Architecture</h3>
     <article class="pub">
-      <p class="authors"><em>MemTensor Team</em>, <b>Le Zhou</b> (Core Contributor)</p>
+      <p class="authors"><em>MemTensor Team</em>, <b>Le Zhou</b> (core contributor)</p>
       <p class="title"><a href="https://arxiv.org/abs/2610.26825">MemT-1.0: Towards Memory-Native Evolution</a></p>
-      <p class="meta"><span class="plain">Technical Report, 2026</span><span class="award">Hugging Face Daily Papers #1</span><a href="https://huggingface.co/collections/MemTensor/memt-1">Models</a><a href="https://arxiv.org/abs/2610.26825">arXiv</a></p>
+      <p class="meta"><span>Technical report, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://huggingface.co/collections/MemTensor/memt-1">Models</a><a href="https://arxiv.org/abs/2610.26825">arXiv</a></p>
     </article>
     <article class="pub">
       <p class="authors">Xichong Zhang*, Xixuan Hao*, Zhichen Liu*, <b>Le Zhou*</b>, Zeyu Zhang, Boyu Chen, Mingfei Lu, Zehao Lin, Bo Tang, Yonggang Zhang, Linyun Liu, Feiyu Xiong, Jianlin Su, Zhiyu Li</p>
       <p class="title"><a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</a></p>
-      <p class="meta"><span class="plain">arXiv preprint, 2026</span><span class="award">Hugging Face Daily Papers #1</span><a href="https://arxiv.org/abs/2611.34051">arXiv</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://arxiv.org/abs/2611.34051">arXiv</a></p>
     </article>
 
-    <h3>Agents</h3>
+    <h3 class="group">Agents</h3>
     <article class="pub">
       <p class="authors"><b>Le Zhou*</b>, Xichong Zhang*, Zirui Tang, Linyun Liu, Zhiyu Li, Xuanhe Zhou, Fan Wu</p>
       <p class="title"><a href="https://arxiv.org/abs/2612.00870">HybridSpec-CUA: Accelerating Long-Horizon Computer-Use Agents with Hybrid Interfaces via Irreversibility-Aware Speculation</a></p>
@@ -113,10 +237,10 @@
     <article class="pub">
       <p class="authors">Yi Duan, Ying Liu, Zirui Tang, &hellip;, <b>Le Zhou</b>, &hellip;, Xuanhe Zhou, Fan Wu</p>
       <p class="title"><a href="https://arxiv.org/abs/2609.11873">The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement</a></p>
-      <p class="meta"><span class="plain">arXiv preprint, 2026</span><a href="https://github.com/theseus-labs-rsi/awesome-rsi">GitHub</a><a href="https://arxiv.org/abs/2609.11873">arXiv</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><a href="https://github.com/theseus-labs-rsi/awesome-rsi">GitHub</a><a href="https://arxiv.org/abs/2609.11873">arXiv</a></p>
     </article>
 
-    <h3>Code Generation</h3>
+    <h3 class="group">Code Generation</h3>
     <article class="pub">
       <p class="authors"><b>Le Zhou</b>, Feng Yao, Fengcai Qiao, Bo Xu, Fangyuan Wang, Boyan Xu</p>
       <p class="title"><a href="https://aclanthology.org/2026.acl-long.2107/">Rose-SQL: Role-State Evolution Guided Structured Reasoning for Multi-Turn Text-to-SQL</a></p>
@@ -128,14 +252,14 @@
       <p class="meta"><span class="st accepted">PVLDB 2026</span><span class="tag">CCF A</span><a href="https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf">Paper</a><a href="https://github.com/weAIDB/Dial">GitHub</a></p>
     </article>
 
-    <h3>Multimodal Reasoning</h3>
+    <h3 class="group">Multimodal Reasoning</h3>
     <article class="pub">
       <p class="authors">Tingyu Li, <b>Le Zhou</b>, Siyuan Li, Yujun Wu, Xinglong Xu, Jingxuan Wei, Conghui He, Cheng Tan</p>
       <p class="title"><a href="https://arxiv.org/abs/2606.12886">Bridging Modal Isolation in Interleaved Thinking: Supervising Modality Transitions via Stepwise Reinforcement</a></p>
-      <p class="meta"><span class="plain">arXiv preprint, 2026</span><a href="https://arxiv.org/abs/2606.12886">arXiv</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><a href="https://arxiv.org/abs/2606.12886">arXiv</a></p>
     </article>
 
-    <h3>AI for Science</h3>
+    <h3 class="group">AI for Science</h3>
     <article class="pub">
       <p class="authors">Tianci Bu*, <b>Le Zhou*</b>, Wenchuan Yang*, Jianhong Mou, Kang Yang, Suoyi Tan, Feng Yao, Jingyuan Wang, Xin Lu</p>
       <p class="title"><a href="https://proceedings.mlr.press/v267/bu25d.html">ProDiff: Prototype-Guided Diffusion for Minimal Information Trajectory Imputation</a></p>
@@ -148,41 +272,21 @@
     </article>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-
-    <article class="project">
-      <h3>MemT-1.0 <span class="sub">Memory-native foundation models</span></h3>
-      <p>
-        A family of foundation models that internalize the writing, updating and retrieval of
-        history into model weights rather than external indexes. I owned the training system and
-        its Megatron migration, ran continual pretraining for the Nano and Flash models, and
-        designed the paradigm that turns agent trajectories into parameters. The Pro model
-        averages 53.08 over 11 memory benchmarks, and inference is 1.86x faster with 66x smaller
-        storage than a full KV cache at 128K history.
-      </p>
-      <p class="meta"><a href="https://arxiv.org/abs/2610.26825">Technical Report</a><a href="https://huggingface.co/collections/MemTensor/memt-1">Models</a></p>
-    </article>
-
-    <article class="project">
-      <h3>Rose-SQL <span class="sub">Training-free multi-turn Text-to-SQL</span></h3>
-      <p>
-        Multi-turn Text-to-SQL has to decide how much the current question depends on the dialogue
-        history. Rose-SQL replaces fine-tuning with structured context: a Role-State blueprint makes
-        the structural gap between schema linking and SQL generation explicit, and verified
-        trajectories are retrieved by structural isomorphism to guide the current turn. At 8B it
-        reaches 78.72% execution accuracy on SParC and 74.48% on CoSQL, with latency level with a
-        14B baseline.
-      </p>
-      <p class="meta"><a href="https://aclanthology.org/2026.acl-long.2107/">Paper</a></p>
-    </article>
+  <section id="news">
+    <h2><span>News</span></h2>
+    <ul class="news">
+      <li><span class="date">Nov 2026</span><span>Stable Gated DeltaNet-2 tops Hugging Face Daily Papers.</span></li>
+      <li><span class="date">Oct 2026</span><span>MemT-1.0 released; Daily Papers #1, and downloads pass 150K.</span></li>
+      <li><span class="date">Sep 2026</span><span>Starting a Ph.D. at Shanghai Jiao Tong University.</span></li>
+      <li><span class="date">2026</span><span>Rose-SQL is published at ACL 2026 (Main).</span></li>
+    </ul>
   </section>
 
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>Le Zhou &middot; last updated December 2026</p>
+    <p>Le Zhou &middot; Shanghai &middot; last updated December 2026</p>
   </div>
 </footer>
 
