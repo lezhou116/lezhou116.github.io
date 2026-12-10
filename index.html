@@ -196,18 +196,21 @@
           <svg class="info-card-icon"><use href="#i-bell"/></svg>
           <span class="zh">动态</span><span class="en">News</span>
         </h3>
-        <div class="card-entries">
-          <div class="card-entry">
-            <div class="card-entry-sub">2026.11</div>
-            <div class="card-entry-desc"><span class="zh"><b>Stable Gated DeltaNet-2</b> 登上 Hugging Face Daily Papers 榜首。</span><span class="en"><b>Stable Gated DeltaNet-2</b> tops Hugging Face Daily Papers.</span></div>
+        <div class="news-stream">
+          <div class="news-item">
+            <span class="news-date">2026.11</span>
+            <span class="zh"><b>Stable Gated DeltaNet-2</b> 登上 Hugging Face Daily Papers 榜首。</span>
+            <span class="en"><b>Stable Gated DeltaNet-2</b> tops Hugging Face Daily Papers.</span>
           </div>
-          <div class="card-entry">
-            <div class="card-entry-sub">2026.10</div>
-            <div class="card-entry-desc"><span class="zh">发布 <b>MemT-1.0</b>，Daily Papers 榜首，模型下载超过 150K。</span><span class="en">Released <b>MemT-1.0</b>: Daily Papers #1, over 150K downloads.</span></div>
+          <div class="news-item">
+            <span class="news-date">2026.10</span>
+            <span class="zh">发布 <b>MemT-1.0</b>，Daily Papers 榜首，下载超过 150K。</span>
+            <span class="en">Released <b>MemT-1.0</b>: Daily Papers #1, over 150K downloads.</span>
           </div>
-          <div class="card-entry">
-            <div class="card-entry-sub">2026.09</div>
-            <div class="card-entry-desc"><span class="zh">入学上海交通大学，开始博士阶段研究。</span><span class="en">Started the Ph.D. program at SJTU.</span></div>
+          <div class="news-item">
+            <span class="news-date">2026.09</span>
+            <span class="zh">入学上海交通大学，开始博士阶段研究。</span>
+            <span class="en">Started the Ph.D. program at SJTU.</span>
           </div>
         </div>
       </section>
@@ -220,13 +223,20 @@
     <article class="project">
       <h3>MemT-1.0 <span class="badge"><span class="zh">记忆原生基础模型</span><span class="en">Memory-native foundation models</span></span></h3>
       <p class="zh">
-        记忆不在模型之外，而在每一层 transformer 里：一组记忆块维持对话的运行状态，由 Stable Gated DeltaNet-2 的门控规则负责衰减、擦除与写入，使真正有用的历史进入前向计算，而不是留在上下文窗口里。
+        大多数智能体的记忆是模型去查询的一个数据库。我们把记忆放进模型内部：记忆块存在于每层 transformer，跨轮维持一份运行状态，由 Stable Gated DeltaNet-2 的门控负责衰减、擦除与写入，于是真正有用的历史参与前向计算，而不是占据上下文窗口。
       </p>
       <p class="en">
-        Memory is not a vector store bolted onto the model. Memory blocks sit inside every transformer
-        layer, hold a running state for the dialogue, and are updated by the Stable Gated DeltaNet-2
-        gate rules, so the history that matters takes part in the forward pass instead of filling the
-        context window.
+        Most agent memory is a database the model has to query. We put it inside the model instead:
+        memory blocks live in every transformer layer, hold a running state across a dialogue, and are
+        updated by Stable Gated DeltaNet-2 gates, so the history that matters joins the forward pass
+        rather than filling the context window.
+      </p>
+      <p class="zh">
+        我负责训练系统本身，包括 Nano 与 Flash 两档模型的持续预训练、训练栈向 Megatron 的迁移，以及把 Agent 轨迹折进权重的那条流水线。
+      </p>
+      <p class="en">
+        I owned the training system itself: continual pretraining for the Nano and Flash models, the
+        migration of the stack to Megatron, and the pipeline that folds agent trajectories into weights.
       </p>
       <figure>
         <img src="assets/img/memt-arc.png" alt="MemT architecture">
@@ -235,12 +245,14 @@
           <span class="en">The MemT architecture: memory blocks inside each transformer layer, with the storage and utilization procedures on the right.</span>
         </figcaption>
       </figure>
-      <ul class="facts">
-        <li><span class="zh"><b>53.08</b>，11 项记忆基准平均分，参数化记忆方法中最高</span><span class="en"><b>53.08</b> average over 11 memory benchmarks, best among parametric-memory methods</span></li>
-        <li><span class="zh"><b>69.73%</b>，SWE-bench 成功率，参数化 Skill 优于显式 Skill</span><span class="en"><b>69.73%</b> on SWE-bench with parameterized skills, above explicit skills</span></li>
-        <li><span class="zh"><b>1.86×</b> 加速、<b>66×</b> 存储压缩，128K 历史下对比完整 KV Cache</span><span class="en"><b>1.86×</b> faster and <b>66×</b> smaller storage than a full KV cache at 128K history</span></li>
-        <li><span class="zh"><b>150K+</b> Hugging Face 下载，Daily Papers 榜首</span><span class="en"><b>150K+</b> Hugging Face downloads, top of Daily Papers</span></li>
-      </ul>
+      <p class="zh">
+        在 11 项记忆基准上，MemT-1.0-Pro 平均 <b>53.08</b>，是所用参数化记忆方法里最高的；128K 历史下推理比完整 KV Cache 快 <b>1.86 倍</b>，持久化存储只有它的 <b>1/66</b>。
+      </p>
+      <p class="en">
+        Across 11 memory benchmarks MemT-1.0-Pro averages <b>53.08</b>, the best of the parametric-memory
+        methods we compared; at 128K history it runs <b>1.86&times; faster</b> than a full KV cache and
+        stores <b>66&times; less</b>.
+      </p>
       <p class="links">
         <a href="https://arxiv.org/abs/2610.26825"><svg><use href="#i-link"/></svg><span class="zh">技术报告</span><span class="en">Technical report</span></a>
         <a href="https://huggingface.co/collections/MemTensor/memt-1"><svg><use href="#i-link"/></svg>Models</a>
@@ -250,13 +262,13 @@
     <article class="project">
       <h3>Stable Gated DeltaNet-2 <span class="badge"><span class="zh">共同第一作者</span><span class="en">Co-first author</span></span></h3>
       <p class="zh">
-        面向循环记忆的状态稳定性：我们在长序列上定位到两处失稳来源，一是擦除矩阵非对称导致的状态漂移，二是关闭写入时的数值溢出。Stable Gated Delta Rule-2 用对称擦除与残差写入约束递归传播，使记忆在 2K 分块与超长序列下都能保持稳定。
+        门控规则决定了记忆是稳住的还是散掉的。在长序列上我们追到两处失效：擦除矩阵非对称，状态因此漂移；关闭写入时状态溢出。Stable Gated Delta Rule-2 把擦除换成对称的，并加了一路残差写入，让递归在 2K 分块和更长的序列上都稳定。
       </p>
       <p class="en">
-        A study of state stability in recurrent memory. We traced two sources of instability on long
-        sequences: state drift from an asymmetric erase matrix, and overflow when writes are disabled.
-        The Stable Gated Delta Rule-2 constrains the recurrence with a symmetric erase and a residual
-        write, keeping the state stable across 2K chunks and very long sequences.
+        Gate rules are where memory either holds or falls apart. On long sequences we traced two
+        failures: the erase matrix was asymmetric, so state drifted; and when writes were disabled,
+        state overflowed. The Stable Gated Delta Rule-2 replaces the erase with a symmetric one and adds
+        a residual write, which holds the recurrence stable across 2K chunks and far beyond.
       </p>
       <figure>
         <img src="assets/img/gdn2-framework.png" alt="Stable Gated DeltaNet-2 block design and update rule">
@@ -265,11 +277,14 @@
           <span class="en">(a) The block with Stable Gated DeltaNet-2 in place of the linear-attention layer; (b) the update rule: diagonal decay, symmetric erase, main write and residual write.</span>
         </figcaption>
       </figure>
-      <ul class="facts">
-        <li><span class="zh">与<b>苏剑林</b>合作，<b>共同第一作者</b></span><span class="en">Co-first author, with <b>Jianlin Su</b></span></li>
-        <li><span class="zh">入选 <b>Hugging Face Daily Papers 榜首</b></span><span class="en">Top of <b>Hugging Face Daily Papers</b></span></li>
-        <li><span class="zh">解决了 MemT 长序列训练不稳定与推理状态溢出</span><span class="en">Fixed the long-sequence training instability and inference-state overflow seen in MemT</span></li>
-      </ul>
+      <p class="zh">
+        这项工作与<b>苏剑林</b>共同完成，两人并列第一作者；论文发表当周登上 <b>Hugging Face Daily Papers 榜首</b>，其中的状态更新规则也直接修好了 MemT 训练中的长序列失稳。
+      </p>
+      <p class="en">
+        Written with <b>Jianlin Su</b>, with the two of us sharing first authorship. It topped
+        <b>Hugging Face Daily Papers</b> the week it appeared, and its update rule is what fixed the
+        long-sequence instability we were seeing in MemT.
+      </p>
       <p class="links">
         <a href="https://arxiv.org/abs/2611.34051"><svg><use href="#i-link"/></svg><span class="zh">论文</span><span class="en">Paper</span></a>
       </p>
@@ -285,68 +300,141 @@
     </p>
 
     <h3 class="group">Model Architecture</h3>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://arxiv.org/abs/2610.26825">MemT-1.0: Towards Memory-Native Evolution</a></h4>
       <p class="authors"><em>MemTensor Team</em>, <b>Le Zhou</b> <span class="zh">（核心贡献者）</span><span class="en">(core contributor)</span></p>
-      <p class="title"><a href="https://arxiv.org/abs/2610.26825">MemT-1.0: Towards Memory-Native Evolution</a></p>
-      <p class="meta"><span>Technical report, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://huggingface.co/collections/MemTensor/memt-1">Models</a><a href="https://arxiv.org/abs/2610.26825">arXiv</a></p>
+      <p class="meta"><span>Technical report, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://huggingface.co/collections/MemTensor/memt-1">Models</a><a href="https://arxiv.org/abs/2610.26825">arXiv</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@misc{memt2026,
+  title = {MemT-1.0: Towards Memory-Native Evolution},
+  author = {The MemTensor Team and Le Zhou and others},
+  howpublished = {Technical report},
+  year = {2026},
+  url = {https://arxiv.org/abs/2610.26825}
+}</pre>
     </article>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</a></h4>
       <p class="authors">Xichong Zhang*, Xixuan Hao*, Zhichen Liu*, <b>Le Zhou*</b>, Zeyu Zhang, Boyu Chen, Mingfei Lu, Zehao Lin, Bo Tang, Yonggang Zhang, Linyun Liu, Feiyu Xiong, Jianlin Su, Zhiyu Li</p>
-      <p class="title"><a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</a></p>
-      <p class="meta"><span>arXiv preprint, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://arxiv.org/abs/2611.34051">arXiv</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><span class="award">HF Daily Papers #1</span><a href="https://arxiv.org/abs/2611.34051">arXiv</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@misc{zhang2026gdn2,
+  title = {Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability},
+  author = {Xichong Zhang and Xixuan Hao and Zhichen Liu and Le Zhou and others},
+  howpublished = {arXiv preprint},
+  year = {2026},
+  url = {https://arxiv.org/abs/2611.34051}
+}</pre>
     </article>
-
     <h3 class="group">Agents</h3>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://arxiv.org/abs/2612.00870">HybridSpec-CUA: Accelerating Long-Horizon Computer-Use Agents with Hybrid Interfaces via Irreversibility-Aware Speculation</a></h4>
       <p class="authors"><b>Le Zhou*</b>, Xichong Zhang*, Zirui Tang, Linyun Liu, Zhiyu Li, Xuanhe Zhou, Fan Wu</p>
-      <p class="title"><a href="https://arxiv.org/abs/2612.00870">HybridSpec-CUA: Accelerating Long-Horizon Computer-Use Agents with Hybrid Interfaces via Irreversibility-Aware Speculation</a></p>
-      <p class="meta"><span class="st review">CVPR 2027</span><span class="tag">CCF A</span><a href="https://arxiv.org/abs/2612.00870">arXiv</a></p>
+      <p class="meta"><span class="st review">CVPR 2027</span><span class="tag">CCF A</span><a href="https://arxiv.org/abs/2612.00870">arXiv</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@inproceedings{zhou2027hybridspec,
+  title = {HybridSpec-CUA: Accelerating Long-Horizon Computer-Use Agents with Hybrid Interfaces via Irreversibility-Aware Speculation},
+  author = {Le Zhou and Xichong Zhang and Zirui Tang and Linyun Liu and Zhiyu Li and Xuanhe Zhou and Fan Wu},
+  booktitle = {CVPR},
+  year = {2027},
+  url = {https://arxiv.org/abs/2612.00870}
+}</pre>
     </article>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://arxiv.org/abs/2610.04838">MemTrace: State-Consistent Memory for Long-Horizon Coding Agents</a></h4>
       <p class="authors">Hongming Xu, <b>Le Zhou</b>, ZhongHe Jin, Xiang Zhang, Bo Tang, Zhiyu Li, Xuanhe Zhou, Juncheng Zhang</p>
-      <p class="title"><a href="https://arxiv.org/abs/2610.04838">MemTrace: State-Consistent Memory for Long-Horizon Coding Agents</a></p>
-      <p class="meta"><span class="st review">ICLR 2027</span><span class="tag">CCF A</span><a href="https://github.com/theseus-labs-rsi/MemTrace">GitHub</a><a href="https://arxiv.org/abs/2610.04838">arXiv</a></p>
+      <p class="meta"><span class="st review">ICLR 2027</span><span class="tag">CCF A</span><a href="https://github.com/theseus-labs-rsi/MemTrace">GitHub</a><a href="https://arxiv.org/abs/2610.04838">arXiv</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@inproceedings{xu2027memtrace,
+  title = {MemTrace: State-Consistent Memory for Long-Horizon Coding Agents},
+  author = {Hongming Xu and Le Zhou and ZhongHe Jin and Xiang Zhang and Bo Tang and Zhiyu Li and Xuanhe Zhou and Juncheng Zhang},
+  booktitle = {ICLR},
+  year = {2027},
+  url = {https://arxiv.org/abs/2610.04838}
+}</pre>
     </article>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://arxiv.org/abs/2609.29773">Breaking the Environment Wall: A Unified Framework for Preparing and Evolving Agent-Native Environments</a></h4>
       <p class="authors">Yukai Wu*, Yuanjing Yang*, <b>Le Zhou</b>, Shaokun Han, Haoyu Wang, Zirui Tang, Xuzhou Zhu, Weihuang Zheng, Maxm Pan, Xuanhe Zhou, Fan Wu</p>
-      <p class="title"><a href="https://arxiv.org/abs/2609.29773">Breaking the Environment Wall: A Unified Framework for Preparing and Evolving Agent-Native Environments</a></p>
-      <p class="meta"><span class="st review">ICLR 2027</span><span class="tag">CCF A</span><a href="https://arxiv.org/abs/2609.29773">arXiv</a></p>
+      <p class="meta"><span class="st review">ICLR 2027</span><span class="tag">CCF A</span><a href="https://arxiv.org/abs/2609.29773">arXiv</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@inproceedings{wu2027environment,
+  title = {Breaking the Environment Wall: A Unified Framework for Preparing and Evolving Agent-Native Environments},
+  author = {Yukai Wu and Yuanjing Yang and Le Zhou and Shaokun Han and Haoyu Wang and Zirui Tang and Xuzhou Zhu and Weihuang Zheng and Maxm Pan and Xuanhe Zhou and Fan Wu},
+  booktitle = {ICLR},
+  year = {2027},
+  url = {https://arxiv.org/abs/2609.29773}
+}</pre>
     </article>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://arxiv.org/abs/2609.11873">The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement</a></h4>
       <p class="authors">Yi Duan, Ying Liu, Zirui Tang, &hellip;, <b>Le Zhou</b>, &hellip;, Xuanhe Zhou, Fan Wu</p>
-      <p class="title"><a href="https://arxiv.org/abs/2609.11873">The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement</a></p>
-      <p class="meta"><span>arXiv preprint, 2026</span><a href="https://github.com/theseus-labs-rsi/awesome-rsi">GitHub</a><a href="https://arxiv.org/abs/2609.11873">arXiv</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><a href="https://github.com/theseus-labs-rsi/awesome-rsi">GitHub</a><a href="https://arxiv.org/abs/2609.11873">arXiv</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@misc{duan2026lastai,
+  title = {The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement},
+  author = {Yi Duan and Ying Liu and Zirui Tang and Le Zhou and Xuanhe Zhou and Fan Wu},
+  howpublished = {arXiv preprint},
+  year = {2026},
+  url = {https://arxiv.org/abs/2609.11873}
+}</pre>
     </article>
-
     <h3 class="group">Code Generation</h3>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://aclanthology.org/2026.acl-long.2107/">Rose-SQL: Role-State Evolution Guided Structured Reasoning for Multi-Turn Text-to-SQL</a></h4>
       <p class="authors"><b>Le Zhou</b>, Feng Yao, Fengcai Qiao, Bo Xu, Fangyuan Wang, Boyan Xu</p>
-      <p class="title"><a href="https://aclanthology.org/2026.acl-long.2107/">Rose-SQL: Role-State Evolution Guided Structured Reasoning for Multi-Turn Text-to-SQL</a></p>
-      <p class="meta"><span class="st ok">ACL 2026</span><span class="tag">Main, CCF A</span><a href="https://aclanthology.org/2026.acl-long.2107/">Paper</a></p>
+      <p class="meta"><span class="st ok">ACL 2026</span><span class="tag">Main, CCF A</span><a href="https://aclanthology.org/2026.acl-long.2107/">Paper</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@inproceedings{zhou2026rosesql,
+  title = {Rose-SQL: Role-State Evolution Guided Structured Reasoning for Multi-Turn Text-to-SQL},
+  author = {Le Zhou and Feng Yao and Fengcai Qiao and Bo Xu and Fangyuan Wang and Boyan Xu},
+  booktitle = {ACL},
+  year = {2026},
+  url = {https://aclanthology.org/2026.acl-long.2107/}
+}</pre>
     </article>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://github.com/weAIDB/Dial">Dial: A Knowledge-Grounded Dialect-Specific NL2SQL System</a></h4>
       <p class="authors">Xiang Zhang*, Hongming Xu*, <b>Le Zhou*</b>, Wei Zhou, Xuanhe Zhou, Guoliang Li, Yuyu Luo, Changdong Liu, Guorun Chen, Jiang Liao, Fan Wu</p>
-      <p class="title"><a href="https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf">Dial: A Knowledge-Grounded Dialect-Specific NL2SQL System</a></p>
-      <p class="meta"><span class="st ok">PVLDB 2026</span><span class="tag">CCF A</span><a href="https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf">Paper</a><a href="https://github.com/weAIDB/Dial">GitHub</a></p>
+      <p class="meta"><span class="st ok">PVLDB 2026</span><span class="tag">CCF A</span><a href="https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf">Paper</a><a href="https://github.com/weAIDB/Dial">GitHub</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@inproceedings{zhang2026dial,
+  title = {Dial: A Knowledge-Grounded Dialect-Specific NL2SQL System},
+  author = {Xiang Zhang and Hongming Xu and Le Zhou and Wei Zhou and Xuanhe Zhou and Guoliang Li and Yuyu Luo and Changdong Liu and Guorun Chen and Jiang Liao and Fan Wu},
+  booktitle = {PVLDB},
+  year = {2026},
+  url = {https://www.vldb.org/pvldb/vol19/p3718-zhou.pdf}
+}</pre>
     </article>
-
     <h3 class="group">Multimodal Reasoning</h3>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://arxiv.org/abs/2606.12886">Bridging Modal Isolation in Interleaved Thinking: Supervising Modality Transitions via Stepwise Reinforcement</a></h4>
       <p class="authors">Tingyu Li, <b>Le Zhou</b>, Siyuan Li, Yujun Wu, Xinglong Xu, Jingxuan Wei, Conghui He, Cheng Tan</p>
-      <p class="title"><a href="https://arxiv.org/abs/2606.12886">Bridging Modal Isolation in Interleaved Thinking: Supervising Modality Transitions via Stepwise Reinforcement</a></p>
-      <p class="meta"><span>arXiv preprint, 2026</span><a href="https://arxiv.org/abs/2606.12886">arXiv</a></p>
+      <p class="meta"><span>arXiv preprint, 2026</span><a href="https://arxiv.org/abs/2606.12886">arXiv</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@misc{li2026bridging,
+  title = {Bridging Modal Isolation in Interleaved Thinking: Supervising Modality Transitions via Stepwise Reinforcement},
+  author = {Tingyu Li and Le Zhou and Siyuan Li and Yujun Wu and Xinglong Xu and Jingxuan Wei and Conghui He and Cheng Tan},
+  howpublished = {arXiv preprint},
+  year = {2026},
+  url = {https://arxiv.org/abs/2606.12886}
+}</pre>
     </article>
-
     <h3 class="group">AI4Sci</h3>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://github.com/b010001y/ProDiff">ProDiff: Prototype-Guided Diffusion for Minimal Information Trajectory Imputation</a></h4>
       <p class="authors">Tianci Bu*, <b>Le Zhou*</b>, Wenchuan Yang*, Jianhong Mou, Kang Yang, Suoyi Tan, Feng Yao, Jingyuan Wang, Xin Lu</p>
-      <p class="title"><a href="https://proceedings.mlr.press/v267/bu25d.html">ProDiff: Prototype-Guided Diffusion for Minimal Information Trajectory Imputation</a></p>
-      <p class="meta"><span class="st ok">ICML 2025</span><span class="tag">CCF A</span><a href="https://proceedings.mlr.press/v267/bu25d.html">Paper</a><a href="https://github.com/b010001y/ProDiff">GitHub</a></p>
+      <p class="meta"><span class="st ok">ICML 2025</span><span class="tag">CCF A</span><a href="https://proceedings.mlr.press/v267/bu25d.html">Paper</a><a href="https://github.com/b010001y/ProDiff">GitHub</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@inproceedings{bu2025prodiff,
+  title = {ProDiff: Prototype-Guided Diffusion for Minimal Information Trajectory Imputation},
+  author = {Tianci Bu and Le Zhou and Wenchuan Yang and Jianhong Mou and Kang Yang and Suoyi Tan and Feng Yao and Jingyuan Wang and Xin Lu},
+  booktitle = {ICML},
+  year = {2025},
+  url = {https://proceedings.mlr.press/v267/bu25d.html}
+}</pre>
     </article>
-    <article class="pub">
+    <article class="pub-item">
+      <h4 class="pub-title"><a href="https://doi.org/10.1109/ICCAD66269.2025.11240788">ProtoCellLayout: Prototype-Guided Graph Learning for Accurate and Generalizable Standard Cell Layout PPA Estimation</a></h4>
       <p class="authors">Zhiyuan Luo*, <b>Le Zhou*</b>, Zenghui Zhang, Jie Zhou, Zhien Li, Huiqing You, Feng Yao, Zhenyu Zhao</p>
-      <p class="title"><a href="https://doi.org/10.1109/ICCAD66269.2025.11240788">ProtoCellLayout: Prototype-Guided Graph Learning for Accurate and Generalizable Standard Cell Layout PPA Estimation</a></p>
-      <p class="meta"><span class="st ok">ICCAD 2025</span><span class="tag">CCF B</span><a href="https://doi.org/10.1109/ICCAD66269.2025.11240788">Paper</a></p>
+      <p class="meta"><span class="st ok">ICCAD 2025</span><span class="tag">CCF B</span><a href="https://doi.org/10.1109/ICCAD66269.2025.11240788">Paper</a><button class="bib-btn" type="button" aria-expanded="false">BibTeX</button></p>
+      <pre class="bib-block" hidden>@inproceedings{luo2025protocell,
+  title = {ProtoCellLayout: Prototype-Guided Graph Learning for Accurate and Generalizable Standard Cell Layout PPA Estimation},
+  author = {Zhiyuan Luo and Le Zhou and Zenghui Zhang and Jie Zhou and Zhien Li and Huiqing You and Feng Yao and Zhenyu Zhao},
+  booktitle = {ICCAD},
+  year = {2025},
+  url = {https://doi.org/10.1109/ICCAD66269.2025.11240788}
+}</pre>
     </article>
   </section>
 
@@ -372,6 +460,17 @@
     }
     var q = new URLSearchParams(location.search).get('lang');
     if (q === 'en' || q === 'zh') apply(q);
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.bib-btn');
+      if (!btn) return;
+      var block = btn.closest('.pub-item').querySelector('.bib-block');
+      if (!block) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      block.hidden = open;
+      btn.textContent = open ? 'BibTeX' : 'Hide';
+    });
   })();
 </script>
 
