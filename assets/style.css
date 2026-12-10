@@ -409,12 +409,33 @@ section > p { margin: 0 0 10px; color: var(--text-secondary); }
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  margin-top: 10px;
-  font-size: 0.8rem;
+  gap: 6px;
+  margin-top: 12px;
 }
-.links a { display: inline-flex; align-items: center; gap: 5px; }
-.links svg { width: 12px; height: 12px; fill: currentColor; opacity: 0.65; }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  color: var(--link);
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease),
+              color 0.18s var(--ease), box-shadow 0.18s var(--ease),
+              transform 0.18s var(--ease);
+}
+.links a:hover {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: var(--link-hover);
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+  transform: translateY(-1px);
+}
+.links svg { width: 11px; height: 11px; fill: currentColor; opacity: 0.65; }
 
 /* -------------------------- publications -------------------------- */
 
@@ -510,28 +531,47 @@ h3.group:first-of-type { margin-top: 12px; }
 .tag { font-variant: small-caps; letter-spacing: 0.05em; }
 
 /* BibTeX: a quiet corner button, the block unrolls under the entry. */
-.bib-btn {
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.pub-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font: inherit;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+  padding: 3px 10px;
   border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 0 8px;
-  line-height: 1.7;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  color: var(--link);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   cursor: pointer;
-  transition: color 0.18s var(--ease), border-color 0.18s var(--ease),
-              background-color 0.18s var(--ease);
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease),
+              color 0.18s var(--ease), box-shadow 0.18s var(--ease),
+              transform 0.18s var(--ease);
 }
-.bib-btn:hover {
-  color: var(--link);
+.pub-link:hover {
   border-color: #bfdbfe;
   background: #eff6ff;
+  color: var(--link-hover);
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+  transform: translateY(-1px);
 }
-.bib-btn[aria-expanded="true"] {
-  color: var(--link);
+.pub-link:active { transform: translateY(0); }
+
+.pub-bibtex { color: var(--text-muted); }
+.pub-bibtex:hover { color: var(--link); }
+.pub-bibtex[aria-expanded="true"] {
   border-color: #bfdbfe;
   background: #eff6ff;
+  color: var(--link);
 }
 
 .bib-block {
