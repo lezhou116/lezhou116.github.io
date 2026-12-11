@@ -614,6 +614,124 @@ h3.group:first-of-type { margin-top: 12px; }
 /* Let the widget own its internal layout; only keep it from overflowing. */
 .visitors-panel > * { max-width: 100%; }
 
+/* --------------------------- news stream -------------------------- */
+
+.news-stream {
+  position: relative;
+  margin-top: 6px;
+  padding-left: 17px;
+}
+
+.news-stream::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 3px;
+  width: 1px;
+  background: linear-gradient(180deg,
+    rgba(99, 102, 241, 0.38) 0%,
+    rgba(199, 210, 254, 0.55) 22%,
+    rgba(199, 210, 254, 0.10) 100%);
+}
+
+.news-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  margin-left: -2px;
+  padding: 7px 8px 7px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: background-color 0.18s var(--ease);
+}
+.news-item:hover { background: rgba(248, 250, 252, 0.9); }
+
+.news-item::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c7d2fe;
+  box-shadow: 0 0 0 2px var(--surface);
+  transform: translate(-50%, -50%);
+  transition: background 0.18s var(--ease);
+}
+.news-item:first-child::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 2.5px var(--accent-soft);
+  animation: pulse-dot 2.8s ease-in-out infinite;
+}
+.news-item:hover::before { background: #a5b4fc; }
+
+.news-date {
+  font-size: 0.76rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 2.5px var(--accent-soft); }
+  50%      { box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+}
+
+/* --------------------------- entrance ----------------------------- */
+
+/* Translate only: if the browser never runs the animation, the content
+   still sits at its resting position and stays visible. */
+@keyframes riseIn {
+  from { transform: translateY(12px); }
+  to   { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero, .info-grid, #news, #projects, #publications, .site-footer {
+    animation: riseIn 0.5s ease backwards;
+  }
+  .hero         { animation-delay: 0.05s; }
+  .info-grid    { animation-delay: 0.12s; }
+  #news         { animation-delay: 0.18s; }
+  #projects     { animation-delay: 0.24s; }
+  #publications { animation-delay: 0.30s; }
+  .site-footer  { animation-delay: 0.36s; }
+}
+
+/* --------------------------- hover polish ------------------------- */
+
+.info-card {
+  transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease),
+              box-shadow 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.info-card:hover {
+  border-color: #d8dee8;
+  background: #f6f8fc;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  transform: translateY(-1px);
+}
+
+.project figure {
+  transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease),
+              transform 0.22s var(--ease);
+}
+.project figure:hover {
+  border-color: #d8dee8;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .info-card:hover, .pub-item:hover, .project figure:hover { transform: none; }
+  .news-item:first-child::before { animation: none; }
+}
+
 /* ----------------------------- print ------------------------------ */
 
 @media print {

@@ -193,34 +193,96 @@
         </div>
       </section>
 
-      <section class="info-card">
-        <h3 class="info-card-title">
-          <svg class="info-card-icon"><use href="#i-bell"/></svg>
-          <span class="zh">动态</span><span class="en">News</span>
-        </h3>
-        <div class="news-stream">
-          <div class="news-item">
-            <span class="news-date">2026.11</span>
-            <span class="zh"><b>Stable Gated DeltaNet-2</b> 登上 Hugging Face Daily Papers 榜首。</span>
-            <span class="en"><b>Stable Gated DeltaNet-2</b> tops Hugging Face Daily Papers.</span>
-          </div>
-          <div class="news-item">
-            <span class="news-date">2026.10</span>
-            <span class="zh">发布 <b>MemT-1.0</b>，Daily Papers 榜首，下载超过 150K。</span>
-            <span class="en">Released <b>MemT-1.0</b>: Daily Papers #1, over 150K downloads.</span>
-          </div>
-          <div class="news-item">
-            <span class="news-date">2026.09</span>
-            <span class="zh">入学上海交通大学，开始博士阶段研究。</span>
-            <span class="en">Started the Ph.D. program at SJTU.</span>
-          </div>
-        </div>
-      </section>
     </div>
   </div>
 
+  <section id="news">
+    <h2><span class="zh">动态</span><span class="en">News</span></h2>
+    <div class="news-stream">
+      <div class="news-item">
+        <span class="news-date">2026.11</span>
+        <span class="zh"><b>Stable Gated DeltaNet-2</b> 入选 <b>Hugging Face Daily Papers #1</b>。</span>
+        <span class="en"><b>Stable Gated DeltaNet-2</b> selected as <b>Hugging Face Daily Papers #1</b>.</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026.10</span>
+        <span class="zh">发布 <b>MemT-1.0</b>：<b>Hugging Face Daily Papers #1</b>，模型下载超过 150K。</span>
+        <span class="en">Released <b>MemT-1.0</b>: <b>Hugging Face Daily Papers #1</b>, over 150K downloads.</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026.09</span>
+        <span class="zh">入学上海交通大学，开始博士阶段研究。</span>
+        <span class="en">Started the Ph.D. program at SJTU.</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026</span>
+        <span class="zh"><b>Rose-SQL</b> 发表于 <b>ACL 2026</b> 主会长文。</span>
+        <span class="en"><b>Rose-SQL</b> published at <b>ACL 2026</b> (Main, long paper).</span>
+      </div>
+    </div>
+  </section>
+
   <section id="projects">
     <h2><span class="zh">主要项目</span><span class="en">Selected Projects</span></h2>
+
+    <article class="project">
+      <h3>Stable Gated DeltaNet-2 <span class="badge"><span class="zh">循环状态稳定性</span><span class="en">Recurrent state stability</span></span></h3>
+      <p class="zh">
+        门控线性注意力把整段上下文压进一个递归状态，换来的是常数级的显存和线性复杂度；代价是这个状态一旦失稳，后面所有 token 的计算都跟着错。这项工作不是提一个新模型，而是先把这个失效讲清楚，再给出修法。
+      </p>
+      <p class="en">
+        Gated linear attention compresses the whole context into one recurrent state, which buys
+        constant memory and linear time. The price is that the state is load bearing: once it drifts,
+        every token computed afterwards is wrong. This work is not a new architecture so much as an
+        account of how that failure happens and what fixes it.
+      </p>
+      <p class="zh">
+        我们在长序列上定位到两处具体失效。<b>其一是非对称擦除</b>：擦除矩阵对写入方向不对称，旧信息被擦掉的速率与新信息写入的速率不匹配，状态因此逐 token 累积偏置，序列越长漂得越远。<b>其二是关闭写入时的溢出</b>：某些位置不需要写入，但状态仍按同一规则递归，数值范围逐层放大，最终击穿。
+      </p>
+      <p class="en">
+        On long sequences we traced two concrete failures. <b>The first is an asymmetric erase.</b> The
+        erase matrix is not symmetric with respect to the write direction, so old information is
+        cleared at a different rate than new information arrives; the state accumulates bias token by
+        token, and the longer the sequence the further it drifts. <b>The second is overflow when writes
+        are disabled.</b> Some positions do not need a write, but the state keeps recursing under the
+        same rule, its range grows layer by layer, and eventually it saturates.
+      </p>
+      <figure>
+        <img src="assets/img/gdn2-framework.png" alt="Stable Gated DeltaNet-2 block design and update rule">
+        <figcaption>
+          <span class="zh">(a) 以 Stable Gated DeltaNet-2 替换线性注意力层的块结构；(b) 对角衰减、对称擦除、主写入与残差写入构成的状态更新规则。</span>
+          <span class="en">(a) The block with Stable Gated DeltaNet-2 in place of the linear-attention layer; (b) the update rule: diagonal decay, symmetric erase, main write and residual write.</span>
+        </figcaption>
+      </figure>
+      <p class="zh">
+        <b>Stable Gated Delta Rule-2</b> 两处一起处理：把擦除项改成对写入方向对称的形式，消除速率失配；再补一路<b>残差写入</b>，让没有主写入的位置也能保住原有的状态尺度，不至于在递归中发散。两条修改都落在递归传播本身，因此不需要额外的归一化层或梯度截断。
+      </p>
+      <p class="en">
+        <b>Stable Gated Delta Rule-2</b> addresses both at once: the erase term is made symmetric with
+        respect to the write direction, which removes the rate mismatch, and a <b>residual write</b> is
+        added so that positions without a main write still hold their previous scale instead of
+        diverging through the recurrence. Both changes sit inside the recurrence itself, so no extra
+        normalisation layer or gradient clipping is needed.
+      </p>
+      <p class="zh">
+        结果是在 <b>2K 分块的记忆粒度</b>下、以及远长于单个分块的序列上，状态都能保持稳定；这套规则随后直接修好了 MemT 训练中长序列的失稳问题，两项工作是一前一后的关系，而不是彼此独立的两个项目。
+      </p>
+      <p class="en">
+        The state then stays stable at the <b>2K-chunk memory granularity</b> and far beyond a single
+        chunk. The rule went on to fix the long-sequence instability we were hitting in MemT training,
+        so the two efforts are sequential rather than independent.
+      </p>
+      <p class="zh">
+        与<b>苏剑林</b>共同完成，两人并列第一作者；发表当周入选 <b>Hugging Face Daily Papers #1</b>。
+      </p>
+      <p class="en">
+        Written with <b>Jianlin Su</b>, the two of us sharing first authorship. Selected as
+        <b>Hugging Face Daily Papers #1</b> in its first week.
+      </p>
+      <p class="links">
+        <a href="https://arxiv.org/abs/2611.34051"><svg><use href="#i-link"/></svg><span class="zh">论文</span><span class="en">Paper</span></a>
+      </p>
+    </article>
 
     <article class="project">
       <h3>MemT-1.0 <span class="badge"><span class="zh">记忆原生基础模型</span><span class="en">Memory-native foundation models</span></span></h3>
@@ -258,37 +320,6 @@
       <p class="links">
         <a href="https://arxiv.org/abs/2610.26825"><svg><use href="#i-link"/></svg><span class="zh">技术报告</span><span class="en">Technical report</span></a>
         <a href="https://huggingface.co/collections/MemTensor/memt-1"><svg><use href="#i-link"/></svg>Models</a>
-      </p>
-    </article>
-
-    <article class="project">
-      <h3>Stable Gated DeltaNet-2 <span class="badge"><span class="zh">循环状态稳定性</span><span class="en">Recurrent state stability</span></span></h3>
-      <p class="zh">
-        门控规则决定了记忆是稳住的还是散掉的。在长序列上我们追到两处失效：擦除矩阵非对称，状态因此漂移；关闭写入时状态溢出。Stable Gated Delta Rule-2 把擦除换成对称的，并加了一路残差写入，让递归在 2K 分块和更长的序列上都稳定。
-      </p>
-      <p class="en">
-        Gate rules are where memory either holds or falls apart. On long sequences we traced two
-        failures: the erase matrix was asymmetric, so state drifted; and when writes were disabled,
-        state overflowed. The Stable Gated Delta Rule-2 replaces the erase with a symmetric one and adds
-        a residual write, which holds the recurrence stable across 2K chunks and far beyond.
-      </p>
-      <figure>
-        <img src="assets/img/gdn2-framework.png" alt="Stable Gated DeltaNet-2 block design and update rule">
-        <figcaption>
-          <span class="zh">(a) 以 Stable Gated DeltaNet-2 替换线性注意力层的块结构；(b) 对角衰减、对称擦除、主写入与残差写入构成的状态更新规则。</span>
-          <span class="en">(a) The block with Stable Gated DeltaNet-2 in place of the linear-attention layer; (b) the update rule: diagonal decay, symmetric erase, main write and residual write.</span>
-        </figcaption>
-      </figure>
-      <p class="zh">
-        这项工作与<b>苏剑林</b>共同完成，两人并列第一作者；论文发表当周登上 <b>Hugging Face Daily Papers 榜首</b>，其中的状态更新规则也直接修好了 MemT 训练中的长序列失稳。
-      </p>
-      <p class="en">
-        Written with <b>Jianlin Su</b>, with the two of us sharing first authorship. It topped
-        <b>Hugging Face Daily Papers</b> the week it appeared, and its update rule is what fixed the
-        long-sequence instability we were seeing in MemT.
-      </p>
-      <p class="links">
-        <a href="https://arxiv.org/abs/2611.34051"><svg><use href="#i-link"/></svg><span class="zh">论文</span><span class="en">Paper</span></a>
       </p>
     </article>
   </section>
