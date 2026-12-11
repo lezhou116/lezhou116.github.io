@@ -66,24 +66,14 @@
 
     <div class="bio-text zh">
       <p>
-        我是上海交通大学计算机科学与技术专业的博士一年级研究生。我关心<b>长程智能体的效率问题</b>：一个智能体在长任务上究竟把成本花在哪里，轨迹里哪些部分可以被摘要、缓存或写回模型参数，以及模型架构需要为此做出什么改变。
-      </p>
-      <p>
-        在此之前，我在国防科技大学取得人工智能硕士学位，并在中国科学院自动化研究所做过一段研究实习。目前的工作集中在长程智能体的效率、智能体训练与评测的基础设施，以及支撑它们的模型结构。
+        我的研究集中在<b>长程智能体及其底层模型的效率</b>：一个长任务的成本究竟花在哪里，模型又需要保留多少历史。欢迎就共同关心的问题交流合作。
       </p>
     </div>
     <div class="bio-text en">
       <p>
-        I am a first-year Ph.D. student in Computer Science and Technology at Shanghai Jiao Tong
-        University. I work on the <b>efficiency of long-horizon agents</b>: where the cost of an agent
-        actually goes over a long task, which parts of a trajectory can be summarized, cached or
-        folded back into the model, and what the architecture has to change to make that possible.
-      </p>
-      <p>
-        Before this I received my M.S. in Artificial Intelligence from the National University of
-        Defense Technology and spent a research internship at the Institute of Automation, Chinese
-        Academy of Sciences. My current work sits across long-horizon agent efficiency, the
-        infrastructure for training and evaluating agents, and the model architectures underneath.
+        My research focuses on the <b>efficiency of long-horizon agents and of the models underneath
+        them</b>, from where the cost of a long task actually goes to how much of its history a model
+        has to keep. I am always open to collaboration and discussion on shared interests.
       </p>
     </div>
 
@@ -262,7 +252,7 @@
     </article>
 
     <article class="project">
-      <h3>Stable Gated DeltaNet-2 <span class="badge"><span class="zh">共同第一作者</span><span class="en">Co-first author</span></span></h3>
+      <h3>Stable Gated DeltaNet-2 <span class="badge"><span class="zh">循环状态稳定性</span><span class="en">Recurrent state stability</span></span></h3>
       <p class="zh">
         门控规则决定了记忆是稳住的还是散掉的。在长序列上我们追到两处失效：擦除矩阵非对称，状态因此漂移；关闭写入时状态溢出。Stable Gated Delta Rule-2 把擦除换成对称的，并加了一路残差写入，让递归在 2K 分块和更长的序列上都稳定。
       </p>
@@ -451,8 +441,21 @@
     </article>
   </section>
 
+  <!-- Visitors map. Sign up free at https://mapmyvisitors.com, then paste
+       your own key in place of YOUR_KEY and uncomment the block. The key in
+       Fengshuo Bai's page belongs to his account, so it cannot be reused. -->
+  <!--
+  <section id="visitors">
+    <h2><span class="zh">访客</span><span class="en">Visitors</span></h2>
+    <div class="visitors-panel">
+      <script type="text/javascript" id="mapmyvisitors"
+        src="https://mapmyvisitors.com/map.js?d=YOUR_KEY&cl=ffffff&w=a"></script>
+    </div>
+  </section>
+  -->
+
   <footer class="site-footer">
-    <p>Le Zhou &middot; Shanghai &middot; 2026.12</p>
+    <p>&copy; 2026 Le Zhou &middot; Last updated Dec 2026</p>
   </footer>
 
 </main>

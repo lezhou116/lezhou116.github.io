@@ -591,13 +591,28 @@ h3.group:first-of-type { margin-top: 12px; }
 /* ---------------------------- footer ------------------------------ */
 
 .site-footer {
-  margin-top: 34px;
-  padding-top: 14px;
+  margin-top: 30px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
+  text-align: center;
   font-size: 0.75rem;
+  letter-spacing: 0.012em;
   color: var(--text-faint);
 }
 .site-footer p { margin: 0; }
+
+/* Visitors map slot: renders once a mapmyvisitors key is pasted in. */
+.visitors-panel {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  text-align: center;
+  overflow: hidden;
+}
+.visitors-panel:empty { display: none; }
+.visitors-panel img { max-width: 100%; height: auto; }
 
 /* --------------------------- responsive --------------------------- */
 
