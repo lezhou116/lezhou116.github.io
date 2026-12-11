@@ -207,7 +207,7 @@ p a:hover, li a:hover, .card-entry-desc a:hover, .bio-text a:hover {
   color: var(--accent-strong);
   background: var(--accent-soft);
   border: 1px solid rgba(99, 102, 241, 0.16);
-  border-radius: 999px;
+  border-radius: 6px;
   padding: 2px 11px;
   line-height: 1.7;
 }
