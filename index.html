@@ -78,8 +78,7 @@
       <div class="hero-links">
         <a class="social-link" href="mailto:mytruing1912@gmail.com"><svg><use href="#i-mail"/></svg>Email</a>
         <a class="social-link" href="https://github.com/lezhou116"><svg><use href="#i-github"/></svg>GitHub</a>
-        <a class="social-link" href="assets/LeZhou_CV.pdf"><svg><use href="#i-doc"/></svg><span class="zh">英文简历</span><span class="en">CV</span></a>
-        <a class="social-link" href="assets/LeZhou_CV_CN.pdf"><svg><use href="#i-doc"/></svg><span class="zh">中文简历</span><span class="en">CV, Chinese</span></a>
+        <a class="social-link" id="cv-link" href="assets/LeZhou_CV.pdf"><svg><use href="#i-doc"/></svg><span class="zh">简历</span><span class="en">CV</span></a>
       </div>
     </div>
   </div>
@@ -549,17 +548,20 @@
 <script>
   (function () {
     var btn = document.getElementById('lang-btn');
+    var cv = document.getElementById('cv-link');
     function apply(lang) {
       document.documentElement.lang = lang;
       document.documentElement.setAttribute('data-lang', lang);
       try { localStorage.setItem('lang', lang); } catch (e) {}
       if (btn) btn.setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
+      if (cv) cv.href = lang === 'zh' ? 'assets/LeZhou_CV_CN.pdf' : 'assets/LeZhou_CV.pdf';
     }
     if (btn) {
       btn.addEventListener('click', function () {
         apply(document.documentElement.lang === 'zh' ? 'en' : 'zh');
       });
     }
+    apply(document.documentElement.lang === 'zh' ? 'zh' : 'en');
     var q = new URLSearchParams(location.search).get('lang');
     if (q === 'en' || q === 'zh') apply(q);
 

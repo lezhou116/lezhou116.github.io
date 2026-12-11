@@ -764,8 +764,8 @@ h3.group:first-of-type { margin-top: 12px; }
 .news-item::before {
   content: "";
   position: absolute;
-  left: -13px;
-  top: 50%;
+  left: -11.5px;
+  top: 1.15em;
   width: 5px;
   height: 5px;
   border-radius: 50%;
